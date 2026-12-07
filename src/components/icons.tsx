@@ -80,6 +80,13 @@ const P: Record<string, ReactNode> = {
       <circle cx="12" cy="13" r="3.5" />
     </>
   ),
+  nappy: (
+    <>
+      <path d="M3 7h18v3a9 9 0 0 1-18 0Z" />
+      <path d="M8 7v2.5a4 4 0 0 0 8 0V7" />
+    </>
+  ),
+  chat: <path d="M4 5h16v11H9l-5 4Z M8 9.5h8M8 12.5h5" />,
   pin: (
     <>
       <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />

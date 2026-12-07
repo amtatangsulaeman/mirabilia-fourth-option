@@ -6,7 +6,7 @@ import {
   type Centre, type Color, type Photo, type ReviewKey, type TeamKey,
 } from "@/lib/data";
 import { Button, Container, SectionHeading, photoSrc } from "./ui";
-import { Blob, Heart, Highlight, Leaf, Star, Sun, toTone, toneBg, toneSoft, toneText, type Tone } from "./shapes";
+import { Blob, Heart, Highlight, Leaf, Star, Sun, toTone, toneBg, toneSoft, toneText, type Tone, Marked } from "./shapes";
 import { Icon } from "./icons";
 import { TourForm } from "./forms";
 
@@ -18,7 +18,7 @@ export function CentreCards() {
       {CENTRES.map((c) => (
         <article
           key={c.slug}
-          className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-plum-100 bg-white transition-shadow hover:shadow-[0_24px_48px_-24px_rgba(61,26,74,0.4)]"
+          className="group relative flex flex-col overflow-hidden rounded-[2.5rem] bg-white shadow-soft transition-shadow hover:shadow-[0_24px_48px_-24px_rgba(61,26,74,0.4)]"
         >
           <div className="relative aspect-[4/3] overflow-hidden">
             <Image
@@ -26,7 +26,7 @@ export function CentreCards() {
               alt={c.card[1]}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transform-gpu transition-transform duration-700 ease-out-soft will-change-transform group-hover:scale-[1.04]"
             />
             {c.isNew && <span className="absolute left-4 top-4 rounded-full bg-sun px-3 py-1 text-xs font-bold text-white">New!</span>}
           </div>
@@ -47,6 +47,12 @@ export function CentreCards() {
                 Directions
               </a>
             </div>
+            <Link
+              href="/our-curriculum"
+              className="relative z-10 mt-4 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-plum px-5 py-2 press text-sm font-bold text-plum transition-colors hover:bg-plum hover:text-white"
+            >
+              Learning Journeys
+            </Link>
           </div>
         </article>
       ))}
@@ -63,9 +69,9 @@ export function ProgramCards({ exclude }: { exclude?: string }) {
       {list.map((p) => {
         const tone = toTone(p.color);
         return (
-          <article key={p.slug} className="group relative flex flex-col overflow-hidden rounded-[2rem] bg-white text-left shadow-[0_20px_40px_-28px_rgba(42,18,51,0.6)]">
+          <article key={p.slug} className="group relative flex flex-col overflow-hidden rounded-[2.5rem] bg-white text-left shadow-[0_20px_40px_-28px_rgba(42,18,51,0.6)]">
             <div className="relative aspect-square overflow-hidden">
-              <Image src={photoSrc(p.photo[0])} alt={p.photo[1]} fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+              <Image src={photoSrc(p.photo[0])} alt={p.photo[1]} fill sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw" className="object-cover transform-gpu transition-transform duration-700 ease-out-soft will-change-transform group-hover:scale-[1.04]" />
               <span className={`absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-full ${toneBg[tone]}`} aria-hidden>
                 <Icon name={p.icon} className="h-6 w-6" />
               </span>
@@ -95,7 +101,7 @@ export function FeatureCards({ items, cols = 4, onDark }: { items: Feature[]; co
       {items.map(([ic, color, title, text]) => {
         const tone = toTone(color);
         return (
-          <article key={title} className={`rounded-[2rem] p-7 ${onDark ? "bg-white text-body" : "bg-white ring-1 ring-plum-100"}`}>
+          <article key={title} className={`rounded-[2.5rem] p-7 ${onDark ? "bg-white text-body" : "bg-white shadow-soft"}`}>
             <span className={`flex h-12 w-12 items-center justify-center rounded-full ${toneBg[tone]}`} aria-hidden>
               <Icon name={ic} className="h-6 w-6" />
             </span>
@@ -114,7 +120,7 @@ export function Gallery({ photos }: { photos: Photo[] }) {
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
       {photos.map((p, i) => (
-        <figure key={p[0] + i} className={`relative aspect-square overflow-hidden rounded-[1.5rem] ${i % 2 ? "md:translate-y-6" : ""}`}>
+        <figure key={p[0] + i} className={`relative aspect-square overflow-hidden rounded-[2rem] ${i % 2 ? "md:translate-y-6" : ""}`}>
           <Image src={photoSrc(p[0])} alt={p[1]} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
         </figure>
       ))}
@@ -133,7 +139,7 @@ export function ReviewCards({ keys }: { keys: ReviewKey[] }) {
         const r = REVIEWS[k];
         const where = r.centre && centreBySlug(r.centre)?.name;
         return (
-          <figure key={k} className="flex flex-col rounded-[2rem] bg-white p-7 shadow-[0_24px_48px_-32px_rgba(42,18,51,0.5)] ring-1 ring-plum-100">
+          <figure key={k} className="flex flex-col rounded-[2.5rem] bg-white p-7 shadow-[0_24px_48px_-32px_rgba(42,18,51,0.5)] shadow-soft">
             <div className="text-lg tracking-widest text-sun" role="img" aria-label="5 out of 5 stars">
               ★★★★★
             </div>
@@ -170,7 +176,7 @@ export function ReviewsSection({ keys, centre, exclude, heading, lead = "A few w
     <section id="reviews" className="relative scroll-mt-28 overflow-hidden bg-plum-50 py-16 md:py-24">
       <Heart className="absolute left-[6%] top-12 hidden w-10 md:block" />
       <Container>
-        <SectionHeading title={title} body={lead} />
+        <SectionHeading title={<Marked text={title} word="families" tone="rose" />} body={lead} />
         {centre?.rating && (
           <p className="mt-4 text-center">
             <a href={centre.rating.url} target="_blank" rel="noopener" className="font-semibold text-plum">
@@ -192,7 +198,7 @@ export function PullQuote({ review }: { review?: ReviewKey }) {
   const r = REVIEWS[review];
   const where = r.centre && centreBySlug(r.centre)?.name;
   return (
-    <figure className="rounded-[1.5rem] border-l-[6px] border-leaf bg-leaf-100 px-6 py-5">
+    <figure className="rounded-[2rem] border-l-[6px] border-leaf bg-leaf-100 px-6 py-5">
       <blockquote className="text-lg font-semibold text-ink">&ldquo;{r.pull}&rdquo;</blockquote>
       <figcaption className="mt-2 text-sm">
         <strong>{r.name}</strong>, parent{where ? ` at Mirabilia ${where}` : ""}
@@ -219,7 +225,7 @@ export function ChildSafety({ centre }: { centre?: string }) {
           {CHILD_SAFETY.map(([ic, color, title, text]) => {
             const tone = toTone(color);
             return (
-              <li key={title} className={`flex gap-4 rounded-[2rem] p-6 ${toneSoft[tone]}`}>
+              <li key={title} className={`flex gap-4 rounded-[2.5rem] p-6 ${toneSoft[tone]}`}>
                 <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${toneBg[tone]}`} aria-hidden>
                   <Icon name={ic} className="h-6 w-6" />
                 </span>
@@ -243,7 +249,9 @@ export function FaqSection({ items, heading = "Questions families ask us" }: { i
     <section id="faq" className="relative scroll-mt-28 overflow-hidden bg-cream py-16 md:py-24">
       <Container className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
-          <h2 className="text-3xl md:text-4xl">{heading}</h2>
+          <h2 className="text-3xl md:text-4xl">
+            <Marked text={heading} word="questions" tone="sun" />
+          </h2>
           <p className="mt-5 text-lg leading-relaxed">
             Can&apos;t see yours here? Give us a call on{" "}
             <a href={PHONE_HREF} className="font-bold text-plum">
@@ -255,7 +263,7 @@ export function FaqSection({ items, heading = "Questions families ask us" }: { i
         </div>
         <div className="space-y-3">
           {items.map(([q, a], i) => (
-            <details key={q} open={i === 0} className="group rounded-[1.5rem] bg-white px-6 py-1 ring-1 ring-plum-100 open:ring-plum/30">
+            <details key={q} open={i === 0} className="group rounded-[2rem] bg-white px-6 py-1 shadow-soft open:ring-plum/30">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold text-ink [&::-webkit-details-marker]:hidden">
                 {q}
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-plum-50 text-plum transition-transform group-open:rotate-45" aria-hidden>
@@ -328,11 +336,13 @@ export function TourSection({
   return (
     <section id="tour" className="scroll-mt-28 py-16 md:py-20">
       <Container>
-        <div className="relative grid gap-10 overflow-hidden rounded-[2.5rem] bg-plum p-6 text-white md:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+        <div className="relative grid gap-10 overflow-hidden rounded-[3rem] bg-plum p-6 text-white md:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
           <Star tone="leaf" className="animate-float absolute left-8 top-8 w-10" />
           <Leaf className="absolute -bottom-3 left-10 w-20 opacity-40" />
           <div className="relative pt-10 lg:pt-14">
-            <h2 className="text-3xl text-white md:text-4xl">{heading}</h2>
+            <h2 className="text-3xl !text-white md:text-4xl">
+              <Marked text={heading} word="hello!" />
+            </h2>
             <p className="mt-5 text-lg leading-relaxed text-plum-100">{text}</p>
             <div className="mt-8 space-y-2">
               <a href={PHONE_HREF} className="block text-2xl font-bold hover:text-leaf">
@@ -355,10 +365,12 @@ export function TourSection({
 export function CtaBand({ heading, text, primary, secondary }: { heading: string; text?: string; primary?: [string, string]; secondary?: [string, string] }) {
   return (
     <Container className="py-16">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-leaf-100 px-6 py-14 text-center md:px-16">
+      <div className="relative overflow-hidden rounded-[3rem] bg-leaf-100 px-6 py-14 text-center md:px-16">
         <Sun className="animate-float absolute -right-4 -top-4 w-28" />
         <Heart className="absolute bottom-6 left-6 hidden w-10 md:block" />
-        <h2 className="mx-auto max-w-2xl text-3xl md:text-4xl">{heading}</h2>
+        <h2 className="mx-auto max-w-2xl text-3xl md:text-4xl">
+          <Marked text={heading} tone="sun" />
+        </h2>
         {text && <p className="mx-auto mt-4 max-w-2xl text-lg text-ink">{text}</p>}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           {primary && <Button href={primary[0]}>{primary[1]}</Button>}

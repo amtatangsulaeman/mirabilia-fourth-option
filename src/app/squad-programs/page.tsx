@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SQUAD_TOPICS } from "@/lib/squad";
 import { Band, CtaStrip, PageHero, Panel, SectionHeading, Split, type Crumb } from "@/components/ui";
 import { ProgramCards } from "@/components/sections";
-import { Highlight, toneBg, type Tone } from "@/components/shapes";
+import { Highlight, toneBg, type Tone, Marked } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: "Squad Programs: All-Inclusive Enrichment",
@@ -41,12 +41,12 @@ export default function SquadPage() {
       />
 
       <Band>
-        <Split photo={["happyfeet-3.jpg", "Children holding the edge of a colourful parachute"]} eyebrow="The Mirabilia SQUAD Program" title="Specialist partners & educator-led studios" tone="rose">
+        <Split photo={["happyfeet-3.jpg", "Children holding the edge of a colourful parachute"]} eyebrow="The Mirabilia SQUAD Program" title={<Marked text="Specialist partners & educator-led studios" word="educator-led studios" tone="sun" />} tone="rose">
           <p>Working alongside our emergent curriculum and CIRCLE core values, our SQUAD sessions nurture physical confidence, creativity, cultural awareness, and lifelong curiosity through a weekly rotation of specialist partners and educator-led studios.</p>
         </Split>
         <ol className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SESSIONS.map(([t, d], i) => (
-            <li key={t} className="rounded-[2rem] bg-white p-7 ring-1 ring-plum-100">
+            <li key={t} className="rounded-[2.5rem] bg-white p-7 shadow-soft">
               <span className={`inline-flex h-11 w-11 items-center justify-center rounded-full font-extrabold ${toneBg[TONES[i]]}`}>{i + 1}</span>
               <h3 className="mt-4 text-xl">{t}</h3>
               <p className="mt-2 leading-relaxed">{d}</p>
@@ -58,7 +58,7 @@ export default function SquadPage() {
       <Band tint="cream">
         <SectionHeading
           eyebrow="Our weekly Program Officers"
-          title="Championing every area of growth"
+          title={<Marked text="Championing every area of growth" word="growth" tone="leaf" />}
           body="We go beyond a “one-size-fits-all” approach by empowering passionate educators to serve as dedicated Program Officers. Every week, our officers weave specialised, purposeful experiences into each room’s program."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -71,7 +71,7 @@ export default function SquadPage() {
       </Band>
 
       <Band>
-        <SectionHeading title="Moments from our Squad Programs" />
+        <SectionHeading title={<Marked text="Moments from our Squad Programs" word="Squad Programs" tone="sun" />} />
         <div className="mt-12">
           <ProgramCards />
         </div>

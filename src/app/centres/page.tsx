@@ -5,7 +5,7 @@ import { Band, Container, PageHero, SectionHeading, type Crumb } from "@/compone
 import { CentreCards, Gallery, ReviewsSection, TourSection } from "@/components/sections";
 import CentreMap from "@/components/CentreMap";
 import { Icon } from "@/components/icons";
-import { Highlight } from "@/components/shapes";
+import { Highlight, Marked } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: "Our Childcare Centres in Perth",
@@ -31,7 +31,7 @@ export default function CentresPage() {
       />
 
       <Container className="py-12">
-        <ul className="grid gap-4 rounded-[2rem] bg-plum-50 p-6 md:grid-cols-3">
+        <ul className="grid gap-4 rounded-[2.5rem] bg-plum-50 p-6 md:grid-cols-3">
           <li className="flex items-center gap-3">
             <Icon name="clock" className="h-8 w-8 shrink-0 text-sun" />
             <span>
@@ -57,7 +57,7 @@ export default function CentresPage() {
       </Container>
 
       <Band id="map">
-        <SectionHeading title="Which centre is closest?" body="Tap the button and we’ll work out the nearest Mirabilia centre to where you are now." />
+        <SectionHeading title={<Marked text="Which centre is closest?" word="closest?" tone="sky" />} body="Tap the button and we’ll work out the nearest Mirabilia centre to where you are now." />
         <CentreMap />
       </Band>
 

@@ -2,7 +2,7 @@ import { PROGRAM_DETAIL, type Program } from "@/lib/data";
 import { Band, GradientBand, PageHero, SectionHeading, type Crumb } from "@/components/ui";
 import { CtaBand, FeatureCards, Gallery, ProgramCards } from "@/components/sections";
 import { Icon } from "@/components/icons";
-import { Highlight, toTone, toneBg } from "@/components/shapes";
+import { Highlight, toTone, toneBg, Marked } from "@/components/shapes";
 
 const BLOCK_ICONS = ["sun", "sprout", "heart"];
 const BLOCK_BG = ["bg-leaf-100", "bg-sky-100", "bg-sun-100"];
@@ -43,7 +43,7 @@ export default function ProgramPage({ program: p }: { program: Program }) {
         </div>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {d.blocks.map(([h, txt], i) => (
-            <article key={h} className={`rounded-[2rem] p-8 ${BLOCK_BG[i % 3]}`}>
+            <article key={h} className={`rounded-[2.5rem] p-8 ${BLOCK_BG[i % 3]}`}>
               <span className={`flex h-12 w-12 items-center justify-center rounded-full ${toneBg[tone]}`} aria-hidden>
                 <Icon name={BLOCK_ICONS[i]} className="h-6 w-6" />
               </span>
@@ -55,7 +55,9 @@ export default function ProgramPage({ program: p }: { program: Program }) {
       </Band>
 
       <GradientBand>
-        <h2 className="text-center text-3xl text-white md:text-[2.6rem]">Why families love {p.name}</h2>
+        <h2 className="text-center text-3xl text-white md:text-[2.6rem]">
+          Why families <Highlight tone="leaf">love</Highlight> {p.name}
+        </h2>
         <div className="mt-12">
           <FeatureCards items={d.why} onDark />
         </div>
@@ -71,7 +73,7 @@ export default function ProgramPage({ program: p }: { program: Program }) {
       <CtaBand heading="Join us!" text={d.join} primary={["/enquire-now", "Enquire now"]} secondary={["/book-a-tour", "Book a tour"]} />
 
       <Band tint="plum">
-        <SectionHeading title="More Squad Programs" />
+        <SectionHeading title={<Marked text="More Squad Programs" word="Squad Programs" tone="leaf" />} />
         <div className="mt-12">
           <ProgramCards exclude={p.slug} />
         </div>

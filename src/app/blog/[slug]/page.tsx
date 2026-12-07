@@ -7,6 +7,7 @@ import { HOURS, PHONE, PHONE_HREF } from "@/lib/data";
 import { Band, Breadcrumbs, Button, Container, SectionHeading, type Crumb } from "@/components/ui";
 import { CtaBand } from "@/components/sections";
 import { PostCard, PostMeta } from "@/components/blog";
+import { Marked } from "@/components/shapes";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -50,14 +51,14 @@ export default async function PostPage({ params }: Props) {
         </header>
 
         <Container className="max-w-5xl">
-          <figure className="relative -mt-16 aspect-[16/9] overflow-hidden rounded-[2rem] border-8 border-white shadow-[0_30px_60px_-30px_rgba(42,18,51,0.5)]">
+          <figure className="relative -mt-16 aspect-[16/9] overflow-hidden rounded-[2.5rem] shadow-[0_30px_60px_-30px_rgba(42,18,51,0.5)]">
             <Image src={post.image} alt={post.imageAlt} fill priority sizes="(min-width: 1100px) 1000px, 92vw" className="object-cover" />
           </figure>
 
           <div className={`mt-12 grid gap-10 ${post.toc.length > 1 ? "lg:grid-cols-[240px_1fr]" : ""}`}>
             {post.toc.length > 1 && (
               <aside className="lg:sticky lg:top-28 lg:self-start">
-                <details open className="rounded-[1.5rem] bg-plum-50 p-5">
+                <details open className="rounded-[2rem] bg-plum-50 p-5">
                   <summary className="cursor-pointer font-bold text-ink">In this article</summary>
                   <ol className="mt-3 space-y-2 text-sm">
                     {post.toc.map((h) => (
@@ -74,7 +75,7 @@ export default async function PostPage({ params }: Props) {
 
             <div className="min-w-0">
               <div className="prose-mira" dangerouslySetInnerHTML={{ __html: post.html }} />
-              <aside className="mt-12 rounded-[2rem] bg-leaf-100 p-8">
+              <aside className="mt-12 rounded-[2.5rem] bg-leaf-100 p-8">
                 <h2 className="text-2xl">Want to talk it through?</h2>
                 <p className="mt-3 text-ink">
                   Call our friendly team on{" "}
@@ -99,7 +100,7 @@ export default async function PostPage({ params }: Props) {
 
       {related.length > 0 && (
         <Band tint="plum" className="mt-16">
-          <SectionHeading title="Keep reading" />
+          <SectionHeading title={<Marked text="Keep reading" word="reading" tone="leaf" />} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <PostCard post={p} key={p.slug} />

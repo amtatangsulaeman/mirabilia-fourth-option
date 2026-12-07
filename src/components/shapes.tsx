@@ -161,3 +161,16 @@ export function Blob({ tone = "leaf", className = "" }: { tone?: Tone; className
     </svg>
   );
 }
+
+/** Heading text with one key word or phrase highlighted. Defaults to the last word. */
+export function Marked({ text, word, tone = "leaf" }: { text: string; word?: string; tone?: Tone }) {
+  const key = word && text.includes(word) ? word : text.split(" ").pop() ?? text;
+  const at = text.lastIndexOf(key);
+  return (
+    <>
+      {text.slice(0, at)}
+      <Highlight tone={tone}>{key}</Highlight>
+      {text.slice(at + key.length)}
+    </>
+  );
+}

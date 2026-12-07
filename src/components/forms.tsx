@@ -1,5 +1,7 @@
 "use client";
 
+import { Marked } from "./shapes";
+
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CENTRES } from "@/lib/data";
 
@@ -27,7 +29,7 @@ function useSubmit() {
 
 function Thanks({ refEl, title, children }: { refEl: React.RefObject<HTMLDivElement | null>; title: string; children: ReactNode }) {
   return (
-    <div ref={refEl} tabIndex={-1} role="status" className="rounded-[2rem] bg-leaf-100 p-10 text-center outline-none">
+    <div ref={refEl} tabIndex={-1} role="status" className="rounded-[2.5rem] bg-leaf-100 p-10 text-center outline-none">
       <h3 className="text-2xl">{title}</h3>
       <p className="mt-3 text-ink">{children}</p>
     </div>
@@ -61,7 +63,7 @@ function DayChips({ id, withFlexible }: { id: string; withFlexible?: boolean }) 
   );
 }
 
-const submitCls = "mt-8 inline-flex min-h-12 items-center rounded-full bg-plum px-8 font-bold text-white transition-colors hover:bg-plum-700";
+const submitCls = "press mt-8 inline-flex min-h-12 items-center rounded-full bg-plum px-8 font-bold text-white transition-colors hover:bg-plum-700";
 
 export function TourForm({ centre }: { centre?: string }) {
   const { sent, onSubmit, thanksRef } = useSubmit();
@@ -72,7 +74,7 @@ export function TourForm({ centre }: { centre?: string }) {
       </Thanks>
     );
   return (
-    <form onSubmit={onSubmit} className="rounded-[2rem] bg-white p-6 text-body md:p-8">
+    <form onSubmit={onSubmit} className="rounded-[2.5rem] bg-white p-6 text-body md:p-8">
       <h3 className="text-2xl">Book a tour</h3>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
@@ -130,8 +132,10 @@ export function EnquiryForm({ heading = "Send us an enquiry", button = "Submit e
     );
   const legend = "mb-4 text-lg font-bold text-ink";
   return (
-    <form onSubmit={onSubmit} className="rounded-[2rem] border border-plum-100 bg-white p-6 shadow-[0_30px_60px_-40px_rgba(42,18,51,0.5)] md:p-10">
-      <h2 className="text-2xl md:text-3xl">{heading}</h2>
+    <form onSubmit={onSubmit} className="rounded-[2.5rem] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(42,18,51,0.5)] md:p-10">
+      <h2 className="text-2xl md:text-3xl">
+        <Marked text={heading} />
+      </h2>
 
       <fieldset className="mt-8">
         <legend className={legend}>About you</legend>

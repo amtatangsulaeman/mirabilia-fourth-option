@@ -18,7 +18,7 @@ export function PostCard({ post, featured, headingLevel = "h3" }: { post: Post; 
   const H = headingLevel;
   return (
     <article
-      className={`group relative overflow-hidden rounded-[2rem] bg-white ring-1 ring-plum-100 transition-shadow hover:shadow-[0_24px_48px_-24px_rgba(61,26,74,0.4)] ${
+      className={`group relative overflow-hidden rounded-[2.5rem] bg-white shadow-soft transition-shadow hover:shadow-[0_24px_48px_-24px_rgba(61,26,74,0.4)] ${
         featured ? "grid md:grid-cols-[1.2fr_1fr]" : "flex flex-col"
       }`}
     >
@@ -28,7 +28,7 @@ export function PostCard({ post, featured, headingLevel = "h3" }: { post: Post; 
           alt={post.imageAlt}
           fill
           sizes={featured ? "(min-width: 768px) 55vw, 90vw" : "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"}
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className="object-cover transform-gpu transition-transform duration-700 ease-out-soft will-change-transform group-hover:scale-[1.04]"
         />
       </div>
       <div className={`flex flex-1 flex-col ${featured ? "p-8 md:p-10" : "p-6"}`}>

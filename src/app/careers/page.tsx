@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Band, Button, PageHero, Panel, SectionHeading, type Crumb } from "@/components/ui";
-import { Highlight } from "@/components/shapes";
+import { Highlight, Marked } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: "Careers in Early Childhood Education",
@@ -34,7 +34,7 @@ export default function CareersPage() {
       />
 
       <Band>
-        <SectionHeading eyebrow="Why work with us" title="A place to grow, with purpose" />
+        <SectionHeading eyebrow="Why work with us" title={<Marked text="A place to grow, with purpose" word="with purpose" tone="leaf" />} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <Panel tone="leaf" title="A culture that cares">
             <p>We believe great care starts with a great team. Our supportive, positive workplace culture is built on respect, collaboration and genuine care for one another, so you’ll feel welcomed, valued and part of something special from day one.</p>
@@ -49,12 +49,12 @@ export default function CareersPage() {
       </Band>
 
       <Band tint="cream" id="roles">
-        <SectionHeading eyebrow="Open roles" title="Current opportunities" />
+        <SectionHeading eyebrow="Open roles" title={<Marked text="Current opportunities" word="opportunities" tone="sun" />} />
         <div className="mt-12">
           {JOBS_EMBED ? (
-            <iframe src={JOBS_EMBED} title="Mirabilia job listings" className="min-h-[640px] w-full rounded-[2rem] border-0 bg-white" loading="lazy" />
+            <iframe src={JOBS_EMBED} title="Mirabilia job listings" className="min-h-[640px] w-full rounded-[2.5rem] border-0 bg-white" loading="lazy" />
           ) : (
-            <div className="flex min-h-64 flex-col items-center justify-center rounded-[2rem] border-2 border-dashed border-plum-100 bg-white text-center">
+            <div className="flex min-h-64 flex-col items-center justify-center rounded-[2.5rem] border-2 border-dashed border-plum-100 bg-white text-center">
               <strong className="text-xl text-ink">Job listings</strong>
               <span className="mt-1">The recruitment platform will be embedded here.</span>
             </div>

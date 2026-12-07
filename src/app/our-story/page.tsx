@@ -39,12 +39,12 @@ export default function OurStoryPage() {
                 {g.people.map((p) => (
                   <article key={p.name} className="text-center">
                     {p.photo ? (
-                      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+                      <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
                         <Image src={photoSrc(p.photo)} alt={p.name} fill sizes="(min-width: 768px) 20vw, 45vw" className="object-cover" />
                       </div>
                     ) : (
                       // New staff photos are being taken; placeholder until then.
-                      <div className="flex aspect-[4/5] items-center justify-center rounded-[2rem] border-2 border-dashed border-plum-100 bg-plum-50 px-3 text-sm font-semibold text-plum/60" aria-hidden>
+                      <div className="flex aspect-[4/5] items-center justify-center rounded-[2.5rem] border-2 border-dashed border-plum-100 bg-plum-50 px-3 text-sm font-semibold text-plum/60" aria-hidden>
                         Photo coming soon
                       </div>
                     )}

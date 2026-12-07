@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Band, CtaStrip, PageHero, SectionHeading, Split, TickList, type Crumb } from "@/components/ui";
-import { Highlight } from "@/components/shapes";
+import { Band, CtaStrip, PageHero, SectionHeading, Split, type Crumb } from "@/components/ui";
+import { Highlight, toneSoft, toneText, type Tone, Marked } from "@/components/shapes";
+import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Inclusive Care: One Fee, Everything Included",
@@ -9,13 +10,13 @@ export const metadata: Metadata = {
 
 const CRUMBS: Crumb[] = [["Families", "/childcare-subsidy"], ["Inclusive Care", "/inclusive-care"]];
 
-const INCLUDES = [
-  "Freshly prepared, nutritious meals and snacks",
-  "Nappies",
-  "Sunscreen",
-  "Engaging incursions that bring new experiences into the centre",
-  "Excursions that extend learning into the wider community",
-  "Every learning resource and experience in our program",
+const INCLUDES: [icon: string, tone: Tone, text: string][] = [
+  ["chef", "sun", "Freshly prepared, nutritious meals and snacks"],
+  ["nappy", "sky", "Nappies"],
+  ["sun", "leaf", "Sunscreen"],
+  ["house", "rose", "Engaging incursions that bring new experiences into the centre"],
+  ["pin", "plum", "Excursions that extend learning into the wider community"],
+  ["book", "sky", "Every learning resource and experience in our program"],
 ];
 
 export default function InclusiveCarePage() {
@@ -35,14 +36,23 @@ export default function InclusiveCarePage() {
       />
 
       <Band>
-        <SectionHeading eyebrow="Your fee includes" title="Nothing extra to pay, nothing extra to pack" />
+        <SectionHeading eyebrow="Your fee includes" title={<Marked text="Nothing extra to pay, nothing extra to pack" word="to pack" tone="leaf" />} />
         <div className="mx-auto mt-12 max-w-4xl">
-          <TickList items={INCLUDES} />
+          <ul className="grid gap-3 md:grid-cols-2">
+            {INCLUDES.map(([icon, tone, text]) => (
+              <li key={text} className="flex items-center gap-4 rounded-[2rem] bg-white p-5 text-ink shadow-soft">
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${toneSoft[tone]} ${toneText[tone]}`} aria-hidden>
+                  <Icon name={icon} className="h-6 w-6" />
+                </span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Band>
 
       <Band tint="cream">
-        <Split photo={["outdoor-discover.jpg", "Three children in sun hats exploring a discovery tray on the grass"]} eyebrow="Care that fits your life" title="Flexible care options" tone="sun">
+        <Split photo={["outdoor-discover.jpg", "Three children in sun hats exploring a discovery tray on the grass"]} eyebrow="Care that fits your life" title={<Marked text="Flexible care options" word="Flexible" tone="sun" />} tone="sun">
           <p>Family life doesn’t always run to a set timetable. That’s why we offer flexible care options designed around your family’s needs, giving you confidence and peace of mind as your routine changes.</p>
         </Split>
       </Band>
@@ -50,8 +60,8 @@ export default function InclusiveCarePage() {
       <Band>
         <SectionHeading
           eyebrow="Storypark"
-          title="Stay connected with Storypark"
-          body="Your child’s day doesn’t have to be a mystery. Through Storypark, our secure family communication platform, you’ll receive updates, photos and learning stories that capture their discoveries and milestones. It’s a window into their world, and a simple way to share in their learning journey wherever you are."
+          title={<Marked text="Stay connected with Storypark" word="Storypark" tone="sky" />}
+          body="Information on the daily routine is provided, including feeding, toileting and sleep times."
         />
         <div className="mt-12">
           <CtaStrip text={<em>Speak with our team to find out how our family benefits can support you.</em>} />

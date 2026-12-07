@@ -1,7 +1,8 @@
-import Image from "next/image";
 import type { Metadata } from "next";
-import { Band, CtaStrip, PageHero, SectionHeading, Split, photoSrc, type Crumb } from "@/components/ui";
-import { Highlight, toneBg, type Tone } from "@/components/shapes";
+import { Band, CtaStrip, PageHero, SectionHeading, Split, type Crumb } from "@/components/ui";
+import { Highlight, toneSoft, toneText, type Tone, Marked } from "@/components/shapes";
+import { Icon } from "@/components/icons";
+import Slideshow from "@/components/Slideshow";
 
 export const metadata: Metadata = {
   title: "Learning Spaces & Child Safety",
@@ -11,12 +12,33 @@ export const metadata: Metadata = {
 
 const CRUMBS: Crumb[] = [["Curriculum & Programs", "/our-curriculum"], ["Learning Spaces & Child Safety", "/our-spaces"]];
 
-// TODO: swap for photos of the Nursery, Toddler and Kindergarten rooms once the client sends them.
-const SPACES: [string, string, string][] = [
-  ["champion-3.jpg", "Room with natural timber furniture", "Nursery"],
-  ["byford-room.jpg", "Playroom with rugs and open shelves", "Toddlers"],
-  ["caversham-room-2.jpg", "Long sunny room with activity tables", "Kindergarten"],
-  ["yard-sandpit.jpg", "Big sandpit with a red slide and timber fence", "Outdoor areas"],
+// TODO: swap in photos of each room type once the client sends them; these are the closest matches we have.
+const SLIDESHOWS: [label: string, photos: [string, string][]][] = [
+  ["Nursery", [
+    ["champion-4.jpg", "Reading nook and soft play corner"],
+    ["music-babies.jpg", "Babies exploring musical instruments"],
+    ["music-shaker.jpg", "A baby playing with a shaker"],
+    ["home-corner-story.jpg", "An educator reading to children in the home corner"],
+  ]],
+  ["Toddlers", [
+    ["byford-room.jpg", "Playroom with rugs and open shelves"],
+    ["water-pouring.jpg", "Toddlers pouring water at the outdoor kitchen"],
+    ["cooking-toddler.jpg", "A toddler mixing ingredients in a bowl"],
+    ["byford-room-2.jpg", "Toddler room with low shelves and play areas"],
+  ]],
+  ["Kindergarten", [
+    ["caversham-room-2.jpg", "Long sunny room with activity tables"],
+    ["table-play.jpg", "An educator and children at a small table"],
+    ["curriculum-drawing.jpg", "Children drawing together"],
+    ["classroom.jpg", "Kindergarten classroom with learning materials"],
+  ]],
+  ["Outdoor & playground", [
+    ["yard-sandpit.jpg", "Big sandpit with a red slide and timber fence"],
+    ["yard-slide.jpg", "Outdoor play yard with a curly orange slide"],
+    ["caversham-yard.jpg", "Outdoor play area with a shade sail and red slide"],
+    ["byford-yard.jpg", "Byford outdoor yard"],
+    ["centre-playground.jpg", "Grassy yard with a climbing tower and garden paths"],
+  ]],
 ];
 
 const HEALTH: [string, string][] = [
@@ -27,6 +49,9 @@ const HEALTH: [string, string][] = [
   ["Transparent family partnership", "We maintain an open-door culture with clear, accessible feedback and complaints pathways so families always know how we keep children safe and how to raise any concern."],
 ];
 
+const COMMITMENT_ICONS: [icon: string, tone: Tone][] = [
+  ["flag", "plum"], ["heart", "rose"], ["people", "sky"], ["sprout", "leaf"], ["tick", "sun"], ["house", "sky"], ["chat", "plum"],
+];
 const COMMITMENT: [string, string][] = [
   ["Leadership & culture of integrity", "Child safety guides every decision made by our Approved Provider, Centre Directors, and Educational Leaders. We maintain an open, accountable culture where safeguarding always comes first."],
   ["Empowering children’s voices & bodily autonomy", "We listen deeply to children and respect their right to say “yes” or “no.” Through gentle, narrated care routines and age-appropriate protective behaviours, we help children recognise their feelings, understand personal boundaries, and know how to seek help from trusted adults."],
@@ -37,6 +62,7 @@ const COMMITMENT: [string, string][] = [
   ["Clear, child-focused feedback & reporting pathways", "We take every concern seriously. Families, children, and educators have clear, accessible, and confidential ways to raise questions or report concerns, with prompt action and full compliance with Western Australian reporting obligations."],
 ];
 const TONES: Tone[] = ["leaf", "sun", "sky", "rose", "plum"];
+const HEALTH_ICONS = ["magnifier", "tick", "camera", "heart", "people"];
 
 export default function SpacesPage() {
   return (
@@ -55,18 +81,13 @@ export default function SpacesPage() {
       />
 
       <Band>
-        <Split photo={["centre-playground.jpg", "Grassy yard with a climbing tower and garden paths"]} eyebrow="Indoor & outdoor" title="Warm, homelike spaces that invite discovery" tone="sky">
+        <Split photo={["centre-playground.jpg", "Grassy yard with a climbing tower and garden paths"]} eyebrow="Indoor & outdoor" title={<Marked text="Warm, homelike spaces that invite discovery" word="discovery" tone="leaf" />} tone="sky">
           <p>Viewing the environment as the “third teacher,” we create warm, homelike spaces filled with natural materials, open-ended resources, and inviting nature-play areas that adapt to children’s evolving interests.</p>
           <p>Every room is intentionally laid out with clear sightlines and accessible learning zones, empowering children to take healthy, age-appropriate risks, build physical confidence, and connect deeply with the natural world.</p>
         </Split>
-        <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {SPACES.map(([src, alt, label]) => (
-            <figure key={src}>
-              <div className="relative aspect-square overflow-hidden rounded-[1.5rem]">
-                <Image src={photoSrc(src)} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
-              </div>
-              <figcaption className="mt-3 text-center font-bold text-ink">{label}</figcaption>
-            </figure>
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
+          {SLIDESHOWS.map(([label, photos]) => (
+            <Slideshow key={label} label={label} photos={photos} />
           ))}
         </div>
       </Band>
@@ -74,30 +95,37 @@ export default function SpacesPage() {
       <Band tint="cream" id="health-safety">
         <SectionHeading
           eyebrow="Commitment to Health & Safety"
-          title="Our unwavering commitment to health & child safety"
+          title={<Marked text="Our unwavering commitment to health & child safety" word="child safety" tone="leaf" />}
           body="Your child’s physical, emotional, and digital safety is the foundation of everything we do. Aligned with the National Quality Standard (Quality Area 2) and Australia’s strengthened National Principles for Child Safe Organisations, child safety at Mirabilia is never a tick-box exercise. It is embedded into our daily culture and CIRCLE values."
         />
-        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 flex flex-wrap justify-center gap-5">
           {HEALTH.map(([t, d], i) => (
-            <li key={t} className="rounded-[2rem] bg-white p-7 ring-1 ring-plum-100">
-              <span className={`inline-flex h-11 w-11 items-center justify-center rounded-full font-extrabold ${toneBg[TONES[i]]}`}>{i + 1}</span>
+            <li key={t} className="w-full rounded-[2.5rem] bg-white p-7 shadow-soft md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
+              <span className={`flex h-16 w-16 items-center justify-center rounded-[2rem] ${toneSoft[TONES[i]]} ${toneText[TONES[i]]}`} aria-hidden>
+                <Icon name={HEALTH_ICONS[i]} className="h-8 w-8" />
+              </span>
               <h3 className="mt-4 text-xl">{t}</h3>
               <p className="mt-2 leading-relaxed">{d}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Band>
 
       <Band id="child-safe">
         <SectionHeading
           eyebrow="Our Child Safe Commitment"
-          title="A living promise we keep together"
+          title={<Marked text="A living promise we keep together" word="together" tone="rose" />}
           body="At Mirabilia, every child has the right to feel safe, respected, heard, and valued, every single day. We uphold a zero-tolerance stance toward child abuse, harm, or neglect, and we actively embed the 10 National Principles for Child Safe Organisations and the National Quality Framework (NQF) into our daily culture, leadership, and CIRCLE values."
         />
-        <div className="mx-auto mt-12 max-w-4xl divide-y divide-plum-100 rounded-[2rem] bg-plum-50 px-6 md:px-10">
-          {COMMITMENT.map(([t, d]) => (
+        <div className="mx-auto mt-12 max-w-4xl rounded-[2.5rem] bg-plum-50 px-6 py-4 md:px-10">
+          {COMMITMENT.map(([t, d], i) => (
             <div key={t} className="grid gap-2 py-6 md:grid-cols-[1fr_1.6fr] md:gap-8">
-              <h3 className="text-lg">{t}</h3>
+              <div className="flex items-start gap-4">
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white ${toneText[COMMITMENT_ICONS[i][1]]}`} aria-hidden>
+                  <Icon name={COMMITMENT_ICONS[i][0]} className="h-6 w-6" />
+                </span>
+                <h3 className="pt-2.5 text-lg">{t}</h3>
+              </div>
               <p className="leading-relaxed">{d}</p>
             </div>
           ))}

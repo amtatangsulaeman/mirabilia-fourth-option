@@ -3,7 +3,7 @@ import { Band, Container, PageHero, SectionHeading, type Crumb } from "@/compone
 import { EnquiryForm } from "@/components/forms";
 import ContactAside from "@/components/ContactAside";
 import CentreMap from "@/components/CentreMap";
-import { Highlight } from "@/components/shapes";
+import { Highlight, Marked } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: "Enquire Now",
@@ -29,7 +29,7 @@ export default function EnquirePage() {
         <ContactAside />
       </Container>
       <Band id="locations">
-        <SectionHeading title="Our four centres" body="Find the one closest to you, get directions, or book a tour there." />
+        <SectionHeading title={<Marked text="Our four centres" word="four centres" tone="leaf" />} body="Find the one closest to you, get directions, or book a tour there." />
         <CentreMap />
       </Band>
     </>

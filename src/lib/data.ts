@@ -193,7 +193,7 @@ export const CENTRES: Centre[] = [
     welcome: 'Welcome to Mirabilia Caversham',
     intro: 'Nestled close to the beauty of the Swan Valley, our Caversham centre is a nurturing space where children are free to explore, play and discover. Our dedicated educators build close, caring relationships with every child and family, creating a true sense of belonging from the very first day.',
     /** Video tour URL (YouTube/Vimeo embed or .mp4). Placeholder shown until the client sends it. */
-    videoTour: '',
+    videoTour: '/videos/caversham.mp4',
   },
   {
     slug: 'byford', name: 'Byford', color: 'orange', tint: 'yellow',
@@ -212,7 +212,7 @@ export const CENTRES: Centre[] = [
     welcome: 'Welcome to Mirabilia Byford',
     intro: 'Our Byford centre reflects the friendly, family-focused spirit of the community it serves. With inspiring learning spaces and educators who genuinely care, we help children grow in confidence, curiosity and independence in a setting that feels like an extension of home.',
     /** Video tour URL (YouTube/Vimeo embed or .mp4). Placeholder shown until the client sends it. */
-    videoTour: '',
+    videoTour: '/videos/byford-2.mp4',
   },
   {
     slug: 'citiplace', name: 'Citiplace', color: 'teal', tint: 'blue',
@@ -229,7 +229,7 @@ export const CENTRES: Centre[] = [
     welcome: 'Welcome to Mirabilia Citiplace',
     intro: 'Conveniently located in the city, our Citiplace centre is perfect for busy families looking for care that fits seamlessly into the working day. Our calm, welcoming environment gives children a place to learn, create and connect, while giving parents peace of mind that their child is in caring hands.',
     /** Video tour URL (YouTube/Vimeo embed or .mp4). Placeholder shown until the client sends it. */
-    videoTour: '',
+    videoTour: '/videos/citiplace.mp4',
   },
   {
     slug: 'champion-lakes', name: 'Champion Lakes', color: 'pink', tint: 'purple',
@@ -249,7 +249,7 @@ export const CENTRES: Centre[] = [
     welcome: 'Welcome to Mirabilia Champion Lakes',
     intro: 'Close to the open spaces and natural surrounds of Champion Lakes, our centre encourages children to connect with the world around them. Through play-based learning and meaningful experiences, our educators nurture every child’s growth, creativity and love of learning.',
     /** Video tour URL (YouTube/Vimeo embed or .mp4). Placeholder shown until the client sends it. */
-    videoTour: '',
+    videoTour: '/videos/champion-lakes.mp4',
   },
 ];
 
@@ -279,7 +279,7 @@ export const centreFaq = (c: Centre): [q: string, a: string][] => [
   [`What ages does Mirabilia ${c.name} care for?`, `We care for children from ${AGES}, with rooms grouped by age so every child has friends at the same stage.`],
   ['Can I get the Child Care Subsidy?', 'Most families using approved care are eligible. The subsidy is paid straight to us and comes off your fees. Our team can help you check your eligibility.'],
   ['Can I choose which days my child attends?', 'Yes. Tell us the days you need when you book a tour or enquire, and we will let you know what is available in your child’s room.'],
-  ['How will I know how my child’s day went?', 'Educators share photos, stories and learning notes through Storypark, a secure app. Every family gets its own login.'],
+  ['How will I know how my child’s day went?', 'Through Storypark, a secure app with its own login for every family. Information on the daily routine is provided, including feeding, toileting and sleep times.'],
   ['How do I enrol?', `Book a tour first so you can see the rooms and meet the team. After the tour we will help you with the enrolment form and your CCS details.`],
 ];
 

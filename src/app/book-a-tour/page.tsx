@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Band, PageHero, SectionHeading, type Crumb } from "@/components/ui";
 import { FeatureCards, TourSection } from "@/components/sections";
 import CentreMap from "@/components/CentreMap";
-import { Highlight } from "@/components/shapes";
+import { Highlight, Marked } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: "Book a Tour",
@@ -26,7 +26,7 @@ export default function BookTourPage() {
       />
 
       <Band>
-        <SectionHeading title="What happens on a tour?" />
+        <SectionHeading title={<Marked text="What happens on a tour?" word="on a tour?" tone="leaf" />} />
         <div className="mt-12">
           <FeatureCards
             items={[
@@ -42,7 +42,7 @@ export default function BookTourPage() {
       <TourSection heading="Pick a centre and a time" text="Send us your details and we’ll call you to find a time that suits. Prefer to talk now? Give us a ring." />
 
       <Band>
-        <SectionHeading title="Not sure which centre?" body="Find the Mirabilia centre closest to you, then pick it in the form above." />
+        <SectionHeading title={<Marked text="Not sure which centre?" word="which centre?" tone="sky" />} body="Find the Mirabilia centre closest to you, then pick it in the form above." />
         <CentreMap />
       </Band>
     </>

@@ -77,8 +77,8 @@ export default function Header() {
                     {g.label}
                     <Chevron className="opacity-60" />
                   </button>
-                  <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                    <ul className="w-72 rounded-3xl border border-plum-100 bg-white p-2 shadow-[0_20px_40px_-20px_rgba(61,26,74,0.35)]">
+                  <div className="invisible absolute left-0 top-full translate-y-1 pt-2 opacity-0 transition-[opacity,transform,visibility] duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    <ul className="w-72 rounded-3xl bg-white p-2 shadow-[0_20px_40px_-20px_rgba(61,26,74,0.35)]">
                       {navLinks(g).map(([href, label]) => (
                         <li key={href}>
                           <Link
@@ -105,12 +105,12 @@ export default function Header() {
               aria-expanded={ctaOpen}
               aria-controls="cta-menu"
               onClick={() => setCtaOpen((v) => !v)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-leaf px-6 text-[15px] font-bold text-plum-950 transition-colors hover:bg-[#9cc02c]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-leaf px-6 press text-[15px] font-bold text-plum-950 transition-colors hover:bg-[#9cc02c]"
             >
               Explore Now <Chevron className={`transition-transform ${ctaOpen ? "rotate-180" : ""}`} />
             </button>
             {ctaOpen && (
-              <ul id="cta-menu" className="absolute right-0 top-full mt-2 w-56 rounded-3xl border border-plum-100 bg-white p-2 shadow-[0_20px_40px_-20px_rgba(61,26,74,0.35)]">
+              <ul id="cta-menu" className="absolute right-0 top-full mt-2 w-56 rounded-3xl bg-white p-2 shadow-[0_20px_40px_-20px_rgba(61,26,74,0.35)]">
                 {CTA_LINKS.map(([href, label]) => (
                   <li key={href}>
                     <Link href={href} className="block rounded-2xl px-4 py-2.5 font-semibold text-ink hover:bg-plum-50 hover:text-plum">

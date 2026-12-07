@@ -68,7 +68,7 @@ export default function CentreMap({ focus }: { focus?: string }) {
             const on = c.slug === active;
             return (
               <li key={c.slug}>
-                <div className={`rounded-[1.5rem] p-5 ring-1 transition-colors ${on ? "bg-plum text-white ring-plum" : "bg-white ring-plum-100"}`}>
+                <div className={`rounded-[2rem] p-5 transition-colors ${on ? "bg-plum text-white" : "bg-plum-50 hover:bg-plum-100"}`}>
                   <button type="button" onClick={() => setActive(c.slug)} className="w-full text-left" aria-pressed={on}>
                     <strong className={`block text-lg ${on ? "text-white" : "text-ink"}`}>
                       Mirabilia {c.name}
@@ -92,7 +92,7 @@ export default function CentreMap({ focus }: { focus?: string }) {
           })}
         </ul>
       </div>
-      <div className="overflow-hidden rounded-[2rem] border-8 border-white bg-plum-50 shadow-[0_30px_60px_-30px_rgba(42,18,51,0.5)]">
+      <div className="overflow-hidden rounded-[2.5rem] bg-plum-50 shadow-[0_30px_60px_-30px_rgba(42,18,51,0.5)]">
         <iframe
           key={current.slug}
           title={`Map showing Mirabilia ${current.name}`}

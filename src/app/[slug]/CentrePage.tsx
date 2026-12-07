@@ -4,7 +4,7 @@ import { Band, Button, Container, CtaStrip, PageHero, SectionHeading, Split, Vid
 import { ChildSafety, FaqSection, Gallery, PageNav, PullQuote, ReviewsSection, TourSection } from "@/components/sections";
 import CentreMap from "@/components/CentreMap";
 import { Icon } from "@/components/icons";
-import { Highlight, toTone } from "@/components/shapes";
+import { Highlight, toTone, Marked } from "@/components/shapes";
 
 const BRING: [string, string][] = [
   ["bottle", "Breast milk or formula"],
@@ -58,7 +58,7 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
 
       <section id="overview" className="scroll-mt-36 py-12">
         <Container>
-          <ul className="grid gap-4 rounded-[2rem] bg-plum-50 p-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-4 rounded-[2.5rem] bg-plum-50 p-6 sm:grid-cols-2 lg:grid-cols-4">
             <li className="flex gap-3">
               <Icon name="pin" className="h-7 w-7 shrink-0 text-plum" />
               <span><strong className="block text-ink">{c.street}</strong>{c.suburb}</span>
@@ -107,21 +107,25 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
 
       <Band tint="cream">
         <div className="grid gap-6 md:grid-cols-2">
-          <article className="rounded-[2rem] bg-white p-8 md:p-10">
+          <article className="rounded-[2.5rem] bg-white p-8 md:p-10">
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-sky text-white" aria-hidden>
               <Icon name="camera" className="h-7 w-7" />
             </span>
-            <h2 className="mt-5 text-2xl md:text-3xl">You and your child</h2>
+            <h2 className="mt-5 text-2xl md:text-3xl">
+              You and <Highlight tone="leaf">your child</Highlight>
+            </h2>
             <p className="mt-4 text-lg leading-relaxed">
-              We use <strong>Storypark</strong>, a centre-to-family platform where you can follow your child’s day through photos, stories and learning outcomes.
+              We use <strong>Storypark</strong>. Information on the daily routine is provided, including feeding, toileting and sleep times.
             </p>
             <p className="mt-3 text-lg leading-relaxed">Every family gets a secure login to use on a computer, mobile or the app.</p>
           </article>
-          <article className="rounded-[2rem] bg-white p-8 md:p-10">
-            <h2 className="text-2xl md:text-3xl">What to bring</h2>
+          <article className="rounded-[2.5rem] bg-white p-8 md:p-10">
+            <h2 className="text-2xl md:text-3xl">
+              What to <Highlight tone="sun">bring</Highlight>
+            </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {BRING.map(([ic, label], i) => (
-                <li key={label} className={`flex items-center gap-3 rounded-2xl p-4 font-semibold text-ink ${["bg-rose-100", "bg-sky-100", "bg-sun-100", "bg-leaf-100"][i]}`}>
+                <li key={label} className={`flex items-center gap-3 rounded-[2rem] p-4 font-semibold text-ink ${["bg-rose-100", "bg-sky-100", "bg-sun-100", "bg-leaf-100"][i]}`}>
                   <Icon name={ic} className="h-7 w-7 shrink-0" />
                   {label}
                 </li>
@@ -133,7 +137,7 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
 
       {rest.length > 2 && (
         <Band>
-          <SectionHeading title="A peek inside" />
+          <SectionHeading title={<Marked text="A peek inside" word="inside" tone="leaf" />} />
           <div className="mt-12 pb-6">
             <Gallery photos={c.gallery} />
           </div>

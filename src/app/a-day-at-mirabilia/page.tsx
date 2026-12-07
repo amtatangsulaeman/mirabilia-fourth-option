@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { Band, CtaStrip, PageHero, Panel, SectionHeading, Split, type Crumb } from "@/components/ui";
-import { Highlight, toneBg, type Tone } from "@/components/shapes";
+import { Band, CtaStrip, PageHero, Panel, SectionHeading, Split, photoSrc, type Crumb } from "@/components/ui";
+import Image from "next/image";
+import { Highlight, toneBg, toneText, type Tone, Marked } from "@/components/shapes";
+import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "A Day at Mirabilia: Daily Rhythm & Mealtimes",
-  description: "A predictable yet flexible daily rhythm, chef-prepared family-style meals, and Storypark updates from your child’s day at Mirabilia Early Learning.",
+  description: "A predictable yet flexible daily rhythm, chef-prepared family-style meals, and daily routine updates through Storypark at Mirabilia Early Learning.",
 };
 
 const CRUMBS: Crumb[] = [["Curriculum & Programs", "/our-curriculum"], ["A Day at Mirabilia", "/a-day-at-mirabilia"]];
@@ -32,6 +34,14 @@ const RHYTHM: [string, [string, string][]][] = [
   ]],
 ];
 const TONES: Tone[] = ["sun", "leaf", "sky", "rose", "plum"];
+// One stop on the roadmap per part of the day: [icon, time-of-day label, photo, alt]
+const STOPS: [icon: string, when: string, photo: string, alt: string][] = [
+  ["house", "Morning", "hero-blocks.jpg", "A child building with wooden blocks"],
+  ["people", "Mid-morning", "music-circle.jpg", "Children sitting together in a circle with an educator"],
+  ["sprout", "Late morning", "curriculum-outdoor.jpg", "Children exploring outdoors"],
+  ["chef", "Midday", "snack-time.jpg", "A girl enjoying a meal at the table"],
+  ["sun", "Afternoon", "yard-slide.jpg", "Outdoor play yard with a curly slide"],
+];
 
 export default function DayPage() {
   return (
@@ -51,24 +61,40 @@ export default function DayPage() {
       />
 
       <Band>
-        <ol className="relative mx-auto max-w-4xl space-y-6 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-1 before:rounded-full before:bg-plum-100 md:before:left-7">
-          {RHYTHM.map(([title, items], i) => (
-            <li key={title} className="relative flex gap-5 md:gap-8">
-              <span className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-lg font-extrabold md:h-14 md:w-14 ${toneBg[TONES[i]]}`}>{i + 1}</span>
-              <div className="flex-1 rounded-[2rem] bg-white p-6 ring-1 ring-plum-100 md:p-8">
-                <h3 className="text-xl md:text-2xl">{title}</h3>
-                <ul className="mt-4 space-y-3 leading-relaxed">
-                  {items.map(([t, d]) => (
-                    <li key={t}>
-                      <strong className="text-ink">{t}:</strong> {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
+        {/* Roadmap: a dotted road runs down the middle; stops alternate left and right on desktop */}
+        <ol className="relative mx-auto max-w-6xl">
+          <span aria-hidden className="absolute bottom-10 left-7 top-10 border-l-4 border-dashed border-plum-100 lg:left-1/2 lg:-translate-x-1/2" />
+          {RHYTHM.map(([title, items], i) => {
+            const [icon, when, photo, alt] = STOPS[i];
+            const flip = i % 2 === 1;
+            return (
+              <li key={title} className="relative grid gap-6 pb-20 pl-20 last:pb-0 md:pb-24 lg:grid-cols-2 lg:gap-28 lg:pb-36 lg:pl-0">
+                {/* Stop marker */}
+                <span className={`absolute left-0 top-0 z-10 flex h-14 w-14 items-center justify-center rounded-full ring-8 ring-white lg:left-1/2 lg:-translate-x-1/2 ${toneBg[TONES[i]]}`} aria-hidden>
+                  <Icon name={icon} className="h-7 w-7" />
+                </span>
+                <div className={`relative hidden aspect-[4/3] overflow-hidden rounded-[2.5rem] lg:block ${flip ? "lg:order-2" : ""}`}>
+                  <Image src={photoSrc(photo)} alt={alt} fill sizes="(min-width: 1024px) 45vw, 0px" className="object-cover" />
+                </div>
+                <div className={`self-center ${flip ? "lg:order-1 lg:text-right" : ""}`}>
+                  <span className={`text-sm font-bold ${toneText[TONES[i]]}`}>
+                    Stop {i + 1} · {when}
+                  </span>
+                  <h3 className="mt-2 text-2xl md:text-[1.7rem]">{title}</h3>
+                  <dl className="mt-5 space-y-4 leading-relaxed">
+                    {items.map(([t, d]) => (
+                      <div key={t}>
+                        <dt className="font-bold text-ink">{t}</dt>
+                        <dd className="mt-1">{d}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </li>
+            );
+          })}
         </ol>
-        <div className="mx-auto mt-10 max-w-4xl">
+        <div className="mx-auto mt-24 max-w-4xl lg:mt-32">
           <Panel tone="leaf" meta="A note for Nursery families" title="Your baby’s routine comes first">
             <p>For our youngest learners (0–2 years), your baby’s unique home routine always comes first. Feeds, bottles, cuddles, and sleeps happen whenever your child needs them, supported by dedicated primary educators.</p>
           </Panel>
@@ -76,7 +102,7 @@ export default function DayPage() {
       </Band>
 
       <Band tint="cream" id="mealtime">
-        <Split photo={["water-pouring.jpg", "Children pouring water into a pot at the outdoor kitchen"]} eyebrow="Mealtime" title="Nourishing growing bodies & minds" tone="sun">
+        <Split photo={["water-pouring.jpg", "Children pouring water into a pot at the outdoor kitchen"]} eyebrow="Mealtime" title={<Marked text="Nourishing growing bodies & minds" word="bodies & minds" tone="sun" />} tone="sun">
           <p>At Mirabilia, mealtimes are about far more than healthy food. They are joyful moments of connection, independence, and belonging. Guided by our CIRCLE values, we turn every meal into a warm, unhurried social experience that builds positive lifelong relationships with food.</p>
         </Split>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -89,8 +115,8 @@ export default function DayPage() {
           <Panel title="Strict allergy & dietary safety">
             <p>All Mirabilia centres operate as allergy-aware environments with rigorous colour-coded meal protocols, documented medical management plans, and continuous educator training in anaphylaxis and food-safety management. We gladly cater to medical allergies, intolerances, and cultural or religious dietary requirements.</p>
           </Panel>
-          <Panel title="Seed-to-plate sustainability">
-            <p>Through our outdoor veggie gardens and sustainability experiences, children help plant, water, and harvest herbs and produce, discovering where real food comes from and developing genuine pride in caring for our environment.</p>
+          <Panel title="Sourced Locally">
+            <p>Wherever possible, our kitchens use fresh, seasonal produce from Western Australian growers and suppliers. Choosing local means fresher, more flavourful meals for your child, supports our community, and helps children discover where their food comes from, including the herbs and vegetables they help grow in our centre gardens.</p>
           </Panel>
         </div>
       </Band>
@@ -98,8 +124,8 @@ export default function DayPage() {
       <Band id="storypark">
         <SectionHeading
           eyebrow="Storypark"
-          title="Stay connected with Storypark"
-          body="Your child’s day doesn’t have to be a mystery. Through Storypark, our secure family communication platform, you’ll receive updates, photos and learning stories that capture their discoveries and milestones. It’s a window into their world, and a simple way to share in their learning journey wherever you are."
+          title={<Marked text="Stay connected with Storypark" word="Storypark" tone="sky" />}
+          body="Information on the daily routine is provided, including feeding, toileting and sleep times."
         />
         <div className="mt-12">
           <CtaStrip text="Come and see a day at Mirabilia for yourself." cta={["/book-a-tour", "Book a Tour"]} />

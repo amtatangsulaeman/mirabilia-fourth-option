@@ -19,7 +19,7 @@ const variants = {
 
 export function Button({ href, children, variant = "primary", className = "", small }: BtnProps) {
   const plain = href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:") || href.startsWith("#");
-  const cls = `inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors ${
+  const cls = `inline-flex items-center justify-center gap-2 press rounded-full font-bold transition-colors ${
     small ? "min-h-10 px-5 py-2 text-sm" : "min-h-11 px-6 py-2.5 text-[15px]"
   } ${variants[variant]} ${className}`;
   if (plain) {
@@ -67,16 +67,14 @@ export function Band({ children, tint, id, className = "" }: { children: ReactNo
   );
 }
 
-const shadowBg: Record<Tone, string> = { leaf: "bg-leaf", sun: "bg-sun", sky: "bg-sky", rose: "bg-rose", plum: "bg-plum" };
 
-/** Rounded photo with an offset colour shape behind it. */
-export function FramedImage({ photo, tone = "leaf", className = "", priority = false, aspect = "aspect-[4/3]", sizes = "(min-width: 1024px) 50vw, 100vw" }: {
+/** Rounded photo. `tone` is accepted for older call sites but no longer drawn. */
+export function FramedImage({ photo, className = "", priority = false, aspect = "aspect-[4/3]", sizes = "(min-width: 1024px) 50vw, 100vw" }: {
   photo: PhotoT; tone?: Tone; className?: string; priority?: boolean; aspect?: string; sizes?: string;
 }) {
   return (
     <div className={`relative ${className}`}>
-      <div className={`absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] ${shadowBg[tone]}`} aria-hidden />
-      <div className={`relative overflow-hidden rounded-[2rem] ${aspect}`}>
+      <div className={`relative overflow-hidden rounded-[2.5rem] ${aspect}`}>
         <Image src={photoSrc(photo[0])} alt={photo[1]} fill sizes={sizes} className="object-cover" priority={priority} />
       </div>
     </div>
@@ -84,12 +82,18 @@ export function FramedImage({ photo, tone = "leaf", className = "", priority = f
 }
 
 /** Photo beside text. */
-export function Split({ photo, eyebrow, title, children, flip, tone = "leaf", cta }: {
-  photo: PhotoT; eyebrow?: string; title: ReactNode; children: ReactNode; flip?: boolean; tone?: Tone; cta?: [href: string, label: string];
+export function Split({ photo, media, eyebrow, title, children, flip, tone = "leaf", cta }: {
+  photo: PhotoT; media?: ReactNode; eyebrow?: string; title: ReactNode; children: ReactNode; flip?: boolean; tone?: Tone; cta?: [href: string, label: string];
 }) {
   return (
     <div className="grid items-center gap-10 md:gap-16 lg:grid-cols-2">
-      <FramedImage photo={photo} tone={tone} className={flip ? "lg:order-2" : ""} />
+      {media ? (
+        <div className={`relative ${flip ? "lg:order-2" : ""}`}>
+          <div className="relative">{media}</div>
+        </div>
+      ) : (
+        <FramedImage photo={photo} tone={tone} className={flip ? "lg:order-2" : ""} />
+      )}
       <div className={`space-y-4 text-lg leading-relaxed ${flip ? "lg:order-1" : ""}`}>
         {eyebrow && <Eyebrow className="!mb-0">{eyebrow}</Eyebrow>}
         <h2 className="text-3xl md:text-4xl">{title}</h2>
@@ -150,7 +154,7 @@ export function PageHero({ title, eyebrow, lead, photo, photo2, crumbs, actions,
           <div className="relative pb-10 pr-6 md:pb-14 md:pr-10">
             <FramedImage photo={photo} tone={tone} priority sizes="(min-width: 1024px) 45vw, 90vw" />
             {photo2 && (
-              <div className="absolute bottom-0 right-0 w-[42%] overflow-hidden rounded-[1.5rem] border-[6px] border-white shadow-[0_20px_40px_-20px_rgba(42,18,51,0.5)]">
+              <div className="absolute bottom-0 right-0 w-[42%] overflow-hidden rounded-[2rem] border-[6px] border-white shadow-[0_20px_40px_-20px_rgba(42,18,51,0.5)]">
                 <div className="relative aspect-square">
                   <Image src={photoSrc(photo2[0])} alt={photo2[1]} fill sizes="(min-width: 1024px) 20vw, 40vw" className="object-cover" />
                 </div>
@@ -191,7 +195,7 @@ export function TickList({ items, cols = 2 }: { items: ReactNode[]; cols?: 1 | 2
   return (
     <ul className={`grid gap-3 ${cols === 2 ? "md:grid-cols-2" : ""}`}>
       {items.map((t, i) => (
-        <li key={i} className="flex gap-3 rounded-2xl bg-white p-5 text-ink ring-1 ring-plum-100">
+        <li key={i} className="flex gap-3 rounded-[2rem] bg-white p-5 text-ink shadow-soft">
           <Check className="text-plum" />
           <span>{t}</span>
         </li>
@@ -204,7 +208,7 @@ export function TickList({ items, cols = 2 }: { items: ReactNode[]; cols?: 1 | 2
 export function Panel({ children, meta, title, href, tone, className = "" }: {
   children?: ReactNode; meta?: string; title: ReactNode; href?: string; tone?: "white" | "leaf" | "sky" | "sun" | "rose" | "plum"; className?: string;
 }) {
-  const bg = { white: "bg-white ring-1 ring-plum-100", leaf: "bg-leaf-100", sky: "bg-sky-100", sun: "bg-sun-100", rose: "bg-rose-100", plum: "bg-plum-50" }[tone ?? "white"];
+  const bg = { white: "bg-white shadow-soft", leaf: "bg-leaf-100", sky: "bg-sky-100", sun: "bg-sun-100", rose: "bg-rose-100", plum: "bg-plum-50" }[tone ?? "white"];
   const inner = (
     <>
       {meta && <p className="mb-2 text-sm font-bold text-plum">{meta}</p>}
@@ -212,7 +216,7 @@ export function Panel({ children, meta, title, href, tone, className = "" }: {
       {children && <div className="mt-3 space-y-3 leading-relaxed text-body [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_ul]:space-y-2">{children}</div>}
     </>
   );
-  const cls = `block rounded-[2rem] p-7 md:p-8 ${bg} ${className}`;
+  const cls = `block rounded-[2.5rem] p-7 md:p-8 ${bg} ${className}`;
   return href ? (
     <Link href={href} className={`${cls} transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(61,26,74,0.5)]`}>
       {inner}
@@ -226,7 +230,7 @@ export function Panel({ children, meta, title, href, tone, className = "" }: {
 /** Wide call-to-action card used at the end of most pages. */
 export function CtaStrip({ text, cta = ["/enquire-now", "Make an Enquiry"] }: { text: ReactNode; cta?: [string, string] }) {
   return (
-    <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[2.5rem] bg-plum px-7 py-10 text-white md:flex-row md:items-center md:px-12">
+    <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[3rem] bg-plum px-7 py-10 text-white md:flex-row md:items-center md:px-12">
       <Star tone="leaf" className="animate-float absolute right-6 top-4 w-8 opacity-90" />
       <p className="max-w-2xl text-xl font-semibold leading-relaxed">{text}</p>
       <Button href={cta[0]} variant="leaf" className="shrink-0">
@@ -239,7 +243,7 @@ export function CtaStrip({ text, cta = ["/enquire-now", "Make an Enquiry"] }: { 
 /** Video embed, or a labelled placeholder until the client sends the file. */
 export function VideoSlot({ src, title }: { src?: string; title: string }) {
   return (
-    <div className="overflow-hidden rounded-[2rem] border-8 border-white bg-plum-900 shadow-[0_30px_60px_-30px_rgba(42,18,51,0.6)]">
+    <div className="overflow-hidden rounded-[2.5rem] bg-plum-900 shadow-[0_30px_60px_-30px_rgba(42,18,51,0.6)]">
       {src ? (
         src.endsWith(".mp4") ? (
           <video src={src} controls playsInline preload="metadata" aria-label={title} className="aspect-video w-full" />

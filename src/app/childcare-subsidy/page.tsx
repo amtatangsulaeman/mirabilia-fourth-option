@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PHONE, PHONE_HREF } from "@/lib/data";
 import { Band, Button, CtaStrip, PageHero, SectionHeading, TickList, type Crumb } from "@/components/ui";
 import { Icon } from "@/components/icons";
-import { Highlight, toneBg, type Tone } from "@/components/shapes";
+import { Highlight, toneBg, type Tone, Marked } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: "Child Care Subsidy (CCS) & How to Claim",
@@ -32,7 +32,7 @@ const ACTIVITY = [
 
 function IconCard({ icon, tone, title, children }: { icon: string; tone: Tone; title: string; children: React.ReactNode }) {
   return (
-    <article className="rounded-[2rem] bg-white p-7 ring-1 ring-plum-100">
+    <article className="rounded-[2.5rem] bg-white p-7 shadow-soft">
       <span className={`flex h-14 w-14 items-center justify-center rounded-full ${toneBg[tone]}`} aria-hidden>
         <Icon name={icon} className="h-7 w-7" />
       </span>
@@ -65,14 +65,14 @@ export default function SubsidyPage() {
       />
 
       <Band>
-        <SectionHeading eyebrow="Eligibility" title="Who can get the CCS?" body="The CCS is paid directly to us and comes off the fees you pay. To get it, you must:" />
+        <SectionHeading eyebrow="Eligibility" title={<Marked text="Who can get the CCS?" word="the CCS?" tone="leaf" />} body="The CCS is paid directly to us and comes off the fees you pay. To get it, you must:" />
         <div className="mx-auto mt-12 max-w-4xl">
           <TickList items={WHO} />
         </div>
       </Band>
 
       <Band tint="cream">
-        <SectionHeading eyebrow="Your entitlement" title="How much can a family receive?" body="Your subsidy depends on three things." />
+        <SectionHeading eyebrow="Your entitlement" title={<Marked text="How much can a family receive?" word="receive?" tone="sun" />} body="Your subsidy depends on three things." />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <IconCard icon="piggy" tone="rose" title="Combined family income">
             Both partners’ combined income sets the percentage of the fee that is subsidised, up to the government’s hourly rate cap. The rate gradually decreases as income goes up.
@@ -92,7 +92,7 @@ export default function SubsidyPage() {
       <Band>
         <SectionHeading
           eyebrow="Activity test"
-          title="What counts as activity?"
+          title={<Marked text="What counts as activity?" word="activity?" tone="sky" />}
           body="A broad range of activities count, and they can be combined to reach the maximum number of subsidised hours. Travel time between care and your activity counts too."
         />
         <div className="mx-auto mt-12 max-w-4xl">
@@ -101,7 +101,7 @@ export default function SubsidyPage() {
       </Band>
 
       <Band tint="cream" id="claim">
-        <SectionHeading eyebrow="How to claim" title="Claiming your CCS in three steps" />
+        <SectionHeading eyebrow="How to claim" title={<Marked text="Claiming your CCS in three steps" word="three steps" tone="leaf" />} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <IconCard icon="pencil" tone="plum" title="1. Apply online">Apply through your Services Australia account via myGov.</IconCard>
           <IconCard icon="magnifier" tone="sky" title="2. Check eligibility">Use the Services Australia eligibility tool if you’re unsure what you can receive.</IconCard>
