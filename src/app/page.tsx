@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CENTRES } from "@/lib/data";
 import { Button, Container, SectionHeading, Split, photoSrc } from "@/components/ui";
 import { ReviewsSection } from "@/components/sections";
-import { Heart, Highlight, Leaf, Squiggle, Star, Sun, toneBg, type Tone } from "@/components/shapes";
+import { Highlight, Sun, toneBg, type Tone } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: { absolute: "Mirabilia | Early Learning Centre & Kindergarten in Perth" },
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
  * Hero video loop. The client's team is still filming it: drop the file in /public
  * (e.g. /video/hero.mp4) and set it here. Until then the poster photo shows with a label.
  */
-const HERO_VIDEO = "";
+const HERO_VIDEO = "/videos/byford-2.mp4";
 const HERO_POSTER = "/photos/outdoor-discover.jpg";
 
 const PILLARS: [word: string, prefix: string, tone: Tone, text: string][] = [
@@ -52,51 +51,33 @@ const WHY_TONES: Tone[] = ["plum", "sky", "leaf", "sun", "rose", "sky"];
 export default function Home() {
   return (
     <>
-      {/* Hero: headline above, footage below (text never sits on the video) */}
-      <section className="relative overflow-hidden">
-        <Star className="animate-float absolute left-[7%] top-14 hidden w-10 md:block" tone="sun" />
-        <Squiggle className="absolute right-[6%] top-20 hidden w-28 md:block" tone="sky" />
-        <Heart className="absolute left-[12%] top-[40%] hidden w-8 lg:block" />
-        <Leaf className="absolute right-[10%] top-[38%] hidden w-12 lg:block" />
-        <Container className="relative pb-12 pt-14 text-center md:pt-20">
-          <h1 className="mx-auto max-w-4xl text-4xl leading-[1.12] sm:text-5xl lg:text-[4rem]">
-            Growing tomorrow&apos;s <Highlight tone="leaf">leaders</Highlight> together
+      {/* Hero: full-bleed video, text in a bar along the bottom over a dark fade */}
+      <section className="relative flex h-[calc(100svh-80px)] min-h-[600px] items-end overflow-hidden bg-plum-950 text-white md:min-h-[560px]">
+        <div className="absolute inset-0 after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(20,14,30,0)_40%,rgba(20,14,30,0.85)_100%)]">
+          {HERO_VIDEO ? (
+            <video src={HERO_VIDEO} poster={HERO_POSTER} autoPlay muted loop playsInline aria-hidden className="h-full w-full object-cover" />
+          ) : (
+            <Image src={HERO_POSTER} alt="" fill priority sizes="100vw" className="object-cover" />
+          )}
+        </div>
+        {!HERO_VIDEO && (
+          <span className="absolute right-4 top-4 z-10 rounded-full bg-white/90 px-4 py-1.5 text-xs font-bold text-plum">
+            Placeholder: hero video loop coming from the Mirabilia team
+          </span>
+        )}
+        <Container className="relative z-[1] grid items-end gap-x-16 gap-y-4 pb-[clamp(32px,5vh,56px)] pt-7 md:grid-cols-[1.3fr_1fr]">
+          <h1 className="max-w-[16ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.05] !text-white">
+            Growing tomorrow&apos;s leaders together
           </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed md:text-xl">
-            A wonderful journey of discovery, friendship and growing confidence, from their very first day to their first day of school.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Button href="/book-a-tour">Book a Tour</Button>
-            <Button href="/centres" variant="outline">
-              Find Your Centre
-            </Button>
-          </div>
-        </Container>
-
-        <Container className="relative pb-6">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] rounded-t-[4rem] sm:aspect-[21/9] md:rounded-t-[7rem]">
-            {HERO_VIDEO ? (
-              <video src={HERO_VIDEO} poster={HERO_POSTER} autoPlay muted loop playsInline aria-hidden className="h-full w-full object-cover" />
-            ) : (
-              <Image src={HERO_POSTER} alt="" fill priority sizes="100vw" className="object-cover" />
-            )}
-            {!HERO_VIDEO && (
-              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-bold text-plum">
-                Placeholder: hero video loop coming from the Mirabilia team
-              </span>
-            )}
-          </div>
-        </Container>
-
-        <Container className="relative pb-16">
-          <div className="mx-auto -mt-2 max-w-5xl rounded-[2rem] bg-white px-6 py-8 text-center shadow-[0_24px_60px_-30px_rgba(61,26,74,0.45)]">
-            <h2 className="text-2xl">Find a Centre</h2>
-            <div className="mt-5 flex flex-wrap justify-center gap-3">
-              {CENTRES.map((c) => (
-                <Link key={c.slug} href={`/${c.slug}`} className="min-h-11 rounded-full bg-plum-900 px-6 py-2.5 text-sm font-bold text-white transition-colors hover:bg-plum">
-                  {c.name}
-                </Link>
-              ))}
+          <div>
+            <p className="max-w-[44ch] text-lg leading-relaxed text-white/90">
+              A wonderful journey of discovery, friendship and growing confidence, from their very first day to their first day of school.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button href="/book-a-tour">Book a Tour</Button>
+              <Button href="/centres" variant="white">
+                Find Your Centre
+              </Button>
             </div>
           </div>
         </Container>
