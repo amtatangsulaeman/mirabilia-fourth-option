@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Button, Container, SectionHeading, photoSrc } from "@/components/ui";
@@ -12,7 +12,7 @@ const instagram = instagramData as { posts: { src: string; href: string; alt: st
 export const metadata: Metadata = {
   title: { absolute: "Mirabilia | Early Learning Centre & Kindergarten in Perth" },
   description:
-    "Explore Mirabilia, Perth’s trusted early learning centre and kindergarten, where innovative education meets a caring, homelike environment. Book a tour!",
+    "Explore Mirabilia, Perthâ€™s trusted early learning centre and kindergarten, where innovative education meets a caring, homelike environment. Book a tour!",
 };
 
 /**
@@ -37,9 +37,9 @@ const SPACES: [string, string, string][] = [
 ];
 
 const JOURNEYS: [age: string, name: string, photo: string, alt: string, text: string, tone: Tone][] = [
-  ["0–2 years", "Nursery", "music-shaker.jpg", "A baby playing with a shaker", "A calm, homelike sanctuary where babies feel safe, cherished and unhurried, with warm bonds that form the foundation for early brain development.", "sun"],
-  ["2–3 years", "Toddlers", "water-pouring.jpg", "Toddlers pouring water at the outdoor kitchen", "Channelling a growing sense of “I can do it myself!” into purposeful, hands-on play, language and friendship.", "leaf"],
-  ["3–5 years", "Kindergarten", "table-play.jpg", "An educator and children at a small table", "Led by degree-qualified teachers: child-led inquiry, early literacy, numeracy and STEM, and a confident transition to school.", "sky"],
+  ["0â€“2 years", "Nursery", "music-shaker.jpg", "A baby playing with a shaker", "A calm, homelike sanctuary where babies feel safe, cherished and unhurried, with warm bonds that form the foundation for early brain development.", "sun"],
+  ["2â€“3 years", "Toddlers", "water-pouring.jpg", "Toddlers pouring water at the outdoor kitchen", "Channelling a growing sense of â€œI can do it myself!â€ into purposeful, hands-on play, language and friendship.", "leaf"],
+  ["3â€“5 years", "Kindergarten", "table-play.jpg", "An educator and children at a small table", "Led by degree-qualified teachers: child-led inquiry, early literacy, numeracy and STEM, and a confident transition to school.", "sky"],
 ];
 
 const WHY: [string, string][] = [
@@ -50,7 +50,6 @@ const WHY: [string, string][] = [
   ["Stay connected with Storypark", "Information on the daily routine is provided, including feeding, toileting and sleep times."],
   ["Four centres across Perth", "Caversham, Byford, Citiplace and Champion Lakes, each with its own warm community."],
 ];
-const toneBorder: Record<Tone, string> = { leaf: "border-leaf", sun: "border-sun", sky: "border-sky", rose: "border-rose", plum: "border-plum" };
 const WHY_TONES: Tone[] = ["plum", "sky", "leaf", "sun", "rose", "sky"];
 
 // Official profiles (also linked from linktr.ee/mirabilia.com.au).
@@ -107,16 +106,9 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-[clamp(20px,2.5vw,32px)] sm:grid-cols-2 lg:ml-[50%] lg:w-[min(1440px,calc(100vw-48px))] lg:-translate-x-1/2 lg:grid-cols-4">
-            {PILLARS.map(([word, prefix, tone, text]) => (
+            {PILLARS.map(([word, prefix, tone, text], i) => (
               <article key={word} className="rounded-[2.5rem] bg-white p-[clamp(24px,3vw,36px)] shadow-soft">
-                {/* Pillar logos come from the parent handbook (still to be sent). */}
-                <span className={`mb-5 grid h-[72px] w-[72px] place-items-center rounded-full border border-dashed text-center text-[11px] font-semibold leading-[1.2] text-body ${toneBorder[tone]}`} aria-hidden>
-                  <span>
-                    {word.split(" ")[0]}
-                    <br />
-                    logo
-                  </span>
-                </span>
+                <img src={`/images/pillars/${i + 1}.svg`} alt="" width={72} height={72} className="mb-5 h-[72px] w-[72px] object-contain" />
                 <h3 className="mb-3 mt-1 text-[1.375rem] leading-[1.25]">
                   {prefix} <span className={toneText[tone]}>{word}</span>
                 </h3>
@@ -171,7 +163,7 @@ export default function Home() {
                 Growing with your child, every <Highlight tone="sky">step</Highlight> of the way
               </>
             }
-            body="From their very first days with us to the exciting transition to school, every child’s learning journey at Mirabilia is unique. Our educators nurture each stage of development with programs tailored to every age group, building confidence, independence and a lifelong love of learning along the way."
+            body="From their very first days with us to the exciting transition to school, every childâ€™s learning journey at Mirabilia is unique. Our educators nurture each stage of development with programs tailored to every age group, building confidence, independence and a lifelong love of learning along the way."
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {JOURNEYS.map(([age, name, src, alt, text, tone]) => (
@@ -234,7 +226,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <ReviewsSection heading="Loved by our families" lead="Hear from the parents and carers who have made Mirabilia part of their child’s story." />
+      <ReviewsSection heading="Loved by our families" lead="Hear from the parents and carers who have made Mirabilia part of their childâ€™s story." />
 
       {/* Social links (no embedded feed) */}
       <section id="social" className="py-16 md:py-24">
