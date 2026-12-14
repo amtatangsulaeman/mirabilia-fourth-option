@@ -22,6 +22,9 @@ export const metadata: Metadata = {
 const HERO_VIDEO = "/videos/byford-2.mp4";
 const HERO_POSTER = "/photos/outdoor-discover.jpg";
 
+// Sampled from the pillar logo SVGs; Nurture/Play/Learn darkened slightly for legibility on white.
+const PILLAR_COLORS = ["#2080c0", "#8cb82c", "#e8b010", "#f08c14"];
+
 const PILLARS: [word: string, prefix: string, tone: Tone, text: string][] = [
   ["Explore", "A Place to", "sun", "Opening up to new thoughts, knowledge and skills, as children learn alongside their peers and through intentional teaching. As they discover, investigate, imagine and create, children build a deeper understanding of the world around them."],
   ["Nurture", "A Place of", "leaf", "We help children grow into caring, responsible citizens by building trust, patience, responsibility, empathy and resilience from an early age. When their needs are met and their positive behaviours and talents are recognised, children flourish into confident, nurturing individuals."],
@@ -106,11 +109,11 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-[clamp(20px,2.5vw,32px)] sm:grid-cols-2 lg:ml-[50%] lg:w-[min(1440px,calc(100vw-48px))] lg:-translate-x-1/2 lg:grid-cols-4">
-            {PILLARS.map(([word, prefix, tone, text], i) => (
+            {PILLARS.map(([word, prefix, , text], i) => (
               <article key={word} className="rounded-[2.5rem] bg-white p-[clamp(24px,3vw,36px)] shadow-soft">
                 <img src={`/images/pillars/${i + 1}.svg`} alt="" width={72} height={72} className="mb-5 h-[72px] w-[72px] object-contain" />
                 <h3 className="mb-3 mt-1 text-[1.375rem] leading-[1.25]">
-                  {prefix} <span className={toneText[tone]}>{word}</span>
+                  {prefix} <span style={{ color: PILLAR_COLORS[i] }}>{word}</span>
                 </h3>
                 <p className="text-[15px] leading-[1.65]">{text}</p>
               </article>
