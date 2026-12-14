@@ -77,8 +77,9 @@ export default function DayPage() {
                   <Image src={photoSrc(photo)} alt={alt} fill sizes="(min-width: 1024px) 45vw, 0px" className="object-cover" />
                 </div>
                 <div className={`self-center ${flip ? "lg:order-1 lg:text-right" : ""}`}>
-                  <span className={`text-sm font-bold ${toneText[TONES[i]]}`}>
-                    Stop {i + 1} · {when}
+                  <span className={`inline-flex gap-3 text-sm font-bold ${toneText[TONES[i]]}`}>
+                    <span>Stop {i + 1}</span>
+                    <span>{when}</span>
                   </span>
                   <h3 className="mt-2 text-2xl md:text-[1.7rem]">{title}</h3>
                   <dl className="mt-5 space-y-4 leading-relaxed">

@@ -87,7 +87,7 @@ export default function CurriculumPage() {
             return (
               <div id={s.id} key={s.id} className="grid scroll-mt-28 items-center gap-[clamp(40px,6vw,88px)] lg:grid-cols-[1fr_1.05fr]">
                 <div className={flip ? "lg:order-2" : ""}>
-                  <Slideshow label={s.age} photos={s.photos} showLabel={false} />
+                  <Slideshow label={s.age.replace(" · ", ", ")} photos={s.photos} showLabel={false} />
                 </div>
                 <div className={`space-y-4 text-lg leading-relaxed ${flip ? "lg:order-1" : ""}`}>
                   {/* Age-group header */}

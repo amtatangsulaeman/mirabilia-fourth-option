@@ -56,6 +56,20 @@ export default function CentreMap({ focus }: { focus?: string }) {
           onClick={locate}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-sun px-6 py-3 font-bold text-white hover:bg-[#d94f1a]"
         >
+          {/* Location crosshair; pulses while the browser finds the visitor. */}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            aria-hidden
+            className={`h-5 w-5 shrink-0 ${status === "locating" ? "animate-pulse" : ""}`}
+          >
+            <circle cx="12" cy="12" r="7" />
+            <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          </svg>
           {status === "locating" ? "Finding you…" : "Find my nearest centre"}
         </button>
         <p className="min-h-5 text-center text-sm" aria-live="polite">

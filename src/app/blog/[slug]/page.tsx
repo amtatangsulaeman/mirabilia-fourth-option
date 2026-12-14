@@ -35,7 +35,7 @@ export default async function PostPage({ params }: Props) {
         <header className="bg-plum-50 pb-24 pt-12">
           <Container className="max-w-4xl">
             <Breadcrumbs trail={crumbs} />
-            <span className="inline-block rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky">{post.category}</span>
+            <span className="text-sm font-bold text-sun">{post.category}</span>
             <h1 className="mt-4 text-4xl md:text-5xl">{post.title}</h1>
             <p className="mt-5 text-lg leading-relaxed">{post.description}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">

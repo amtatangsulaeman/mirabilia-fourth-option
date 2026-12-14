@@ -20,7 +20,7 @@ export default function OurStoryPage() {
     <>
       <PageHero
         crumbs={CRUMBS}
-        eyebrow="Our Story · Leadership Team"
+        eyebrow="Leadership Team"
         title={
           <>
             The people behind our <Highlight tone="sun">purpose</Highlight>

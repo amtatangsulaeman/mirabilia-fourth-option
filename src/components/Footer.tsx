@@ -92,8 +92,9 @@ export function Acknowledgement() {
       <Wave fill="#f3e6f5" className="absolute inset-x-0 -bottom-px z-[1]" />
       <Container className="relative z-[2] flex justify-center pb-24 pt-24 md:pb-36 md:pt-36 lg:justify-end">
         <div className="w-full max-w-xl rounded-[2.5rem] p-8 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] md:p-10" style={{ background: `${VIVID.black}eb` }}>
-          <p className="text-sm font-bold tracking-wide" style={{ color: VIVID.yellow }}>
-            Kaya · Noongar Boodja
+          <p className="flex flex-wrap gap-x-3 text-sm font-bold tracking-wide" style={{ color: VIVID.yellow }}>
+            <span>Kaya</span>
+            <span>Noongar Boodja</span>
           </p>
           <h2 id="ack-title" className="mt-3 text-3xl md:text-4xl" style={{ color: EARTH.pale }}>
             Acknowledgement of Country
