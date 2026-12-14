@@ -26,7 +26,7 @@ export default function FamilyBenefitsPage() {
         lead="We’re here to help make early learning work for your whole family."
       />
       <Band>
-        <Split photo={["educator-puzzle.jpg", "An educator doing a peg puzzle with a toddler"]} eyebrow="Sibling discount" title={<Marked text="Supporting you as your family grows" word="family grows" tone="leaf" />}>
+        <Split photo={["educator-puzzle.jpg", "An educator doing a peg puzzle with a toddler"]} eyebrow="Sibling discount" title={<Marked text="Supporting you as your family grows" word="family grows" tone="sun" />}>
           <p>Families with more than one child enrolled at Mirabilia enjoy our sibling discount, our way of supporting you as your family grows and making quality care more achievable.</p>
         </Split>
       </Band>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Band, GradientBand, PageHero, Panel, SectionHeading, Split, type Crumb } from "@/components/ui";
 import { Highlight, Marked } from "@/components/shapes";
-import CircleLogo, { CIRCLE_VALUES } from "@/components/CircleLogo";
+import CircleValues from "@/components/CircleValues";
 
 export const metadata: Metadata = {
   title: "Our Philosophy",
@@ -28,7 +28,7 @@ export default function PhilosophyPage() {
       />
 
       <Band>
-        <Split photo={["home-corner-story.jpg", "An educator reading a picture book to children in the home corner"]} eyebrow="The science behind our approach" title={<Marked text="Warm relationships, purposeful play" word="purposeful play" tone="leaf" />}>
+        <Split photo={["home-corner-story.jpg", "An educator reading a picture book to children in the home corner"]} eyebrow="The science behind our approach" title={<Marked text="Warm relationships, purposeful play" word="purposeful play" tone="sun" />}>
           <p>
             Grounded in the research of pioneering developmental theorists like <strong>Erik Erikson</strong> and <strong>John Bowlby</strong>, we know that warm,
             responsive relationships and purposeful play during these crucial years wire the brain for emotional security, language, and critical thinking.
@@ -42,22 +42,15 @@ export default function PhilosophyPage() {
         </Split>
       </Band>
 
-      <GradientBand>
-        <div className="mx-auto mb-8 w-40 rounded-full bg-white p-2 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.4)] md:w-48">
-          <CircleLogo className="block h-auto w-full" />
-        </div>
+      <GradientBand id="values">
         <p className="mb-3 text-center text-sm font-bold text-white/80">Our CIRCLE values</p>
         <h2 className="text-center text-3xl !text-white md:text-[2.6rem]">
-          The values woven through <Highlight tone="leaf">every day</Highlight>
+          The values woven through <Highlight tone="sun">every day</Highlight>
         </h2>
-        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {CIRCLE_VALUES.map(([l, w, color]) => (
-            <li key={w} className="rounded-[2.5rem] bg-white p-6 text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full text-3xl font-extrabold text-white" style={{ background: color }}>{l}</span>
-              <h3 className="mt-4 text-lg">{w}</h3>
-            </li>
-          ))}
-        </ul>
+        <p className="mt-4 text-center text-lg text-white/85">Tap a value on the circle to meet it.</p>
+        <div className="mt-12">
+          <CircleValues />
+        </div>
       </GradientBand>
 
       <Band>
@@ -67,7 +60,7 @@ export default function PhilosophyPage() {
           body="An emergent curriculum moves beyond rigid, pre-planned lesson charts. Instead, our educators observe, listen, and co-construct learning alongside your child so every experience feels meaningful and alive."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Panel tone="leaf" title="Led by children’s curiosity">
+          <Panel tone="sky" title="Led by children’s curiosity">
             <p>Whether a group becomes fascinated by native wildlife, construction, or storytelling, we use their real-time interests as a launchpad for literacy, STEM, and social connection.</p>
           </Panel>
           <Panel tone="sky" title="Partnering with families">

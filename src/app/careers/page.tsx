@@ -11,10 +11,19 @@ export const metadata: Metadata = {
 const CRUMBS: Crumb[] = [["Careers", "/careers"]];
 
 /**
- * Recruitment platform embed (job portal, still to be confirmed).
- * Paste the embed URL here once known; until then the area shows a placeholder.
+ * Link to the client's HR / recruitment platform (waiting on Pazia).
+ * Every Apply button uses it unless a role sets its own `apply` link; until then Apply goes to /contact.
  */
-const JOBS_EMBED = "";
+const APPLY_URL = "";
+
+type Role = { title: string; centre: string; type: string; summary: string; apply?: string };
+
+// TEMPLATE ROLES: placeholders to show the layout. Replace with real vacancies before launch.
+const ROLES: Role[] = [
+  { title: "Centre Director", centre: "Caversham", type: "Full time", summary: "Lead a passionate team, build strong relationships with families and guide the day-to-day running of the centre." },
+  { title: "Early Childhood Teacher", centre: "Byford", type: "Full time", summary: "Plan and deliver our kindergarten program in line with the EYLF, supporting children as they get ready for school." },
+  { title: "Diploma Qualified Educator", centre: "All centres", type: "Full time / Part time", summary: "Create warm, play-based learning experiences and help every child feel safe, valued and inspired." },
+];
 
 export default function CareersPage() {
   return (
@@ -26,7 +35,7 @@ export default function CareersPage() {
         eyebrow="Careers"
         title={
           <>
-            Inspire the next generation. Grow your career with <Highlight tone="leaf">Mirabilia.</Highlight>
+            Inspire the next generation. Grow your career with <Highlight tone="sun">Mirabilia.</Highlight>
           </>
         }
         lead="At Mirabilia, our educators are at the heart of everything we do. We’re always looking for passionate, caring people who share our belief that every child deserves an extraordinary start in life. Join a team where your work is valued, your growth is supported and every day makes a difference."
@@ -34,9 +43,9 @@ export default function CareersPage() {
       />
 
       <Band>
-        <SectionHeading eyebrow="Why work with us" title={<Marked text="A place to grow, with purpose" word="with purpose" tone="leaf" />} />
+        <SectionHeading eyebrow="Why work with us" title={<Marked text="A place to grow, with purpose" word="with purpose" tone="sun" />} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          <Panel tone="leaf" title="A culture that cares">
+          <Panel tone="sky" title="A culture that cares">
             <p>We believe great care starts with a great team. Our supportive, positive workplace culture is built on respect, collaboration and genuine care for one another, so you’ll feel welcomed, valued and part of something special from day one.</p>
           </Panel>
           <Panel tone="sky" title="Grow with us">
@@ -50,16 +59,30 @@ export default function CareersPage() {
 
       <Band tint="cream" id="roles">
         <SectionHeading eyebrow="Open roles" title={<Marked text="Current opportunities" word="opportunities" tone="sun" />} />
-        <div className="mt-12">
-          {JOBS_EMBED ? (
-            <iframe src={JOBS_EMBED} title="Mirabilia job listings" className="min-h-[640px] w-full rounded-[2.5rem] border-0 bg-white" loading="lazy" />
-          ) : (
-            <div className="flex min-h-64 flex-col items-center justify-center rounded-[2.5rem] border-2 border-dashed border-plum-100 bg-white text-center">
-              <strong className="text-xl text-ink">Job listings</strong>
-              <span className="mt-1">The recruitment platform will be embedded here.</span>
-            </div>
-          )}
-        </div>
+        <ul className="mx-auto mt-12 max-w-4xl space-y-5">
+          {ROLES.map((role) => {
+            const apply = role.apply || APPLY_URL;
+            return (
+              <li key={role.title + role.centre} className="flex flex-col gap-6 rounded-[2.5rem] border-2 border-plum-100 bg-white p-7 md:flex-row md:items-center md:justify-between md:gap-20 md:p-8">
+                <div>
+                  <h3 className="text-xl md:text-2xl">{role.title}</h3>
+                  <p className="mt-2 flex flex-wrap gap-2 text-sm font-semibold">
+                    <span className="rounded-full bg-sky-100 px-3 py-1 text-sky">{role.centre}</span>
+                    <span className="rounded-full bg-sun-100 px-3 py-1 text-sun">{role.type}</span>
+                  </p>
+                  <p className="mt-3 leading-relaxed">{role.summary}</p>
+                </div>
+                <a
+                  href={apply || "/contact"}
+                  {...(apply ? { target: "_blank", rel: "noopener" } : {})}
+                  className="press inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-plum px-8 font-bold text-white transition-colors hover:bg-plum-700"
+                >
+                  Apply <span className="sr-only">for {role.title}, {role.centre}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
         <p className="mt-8 text-center">
           Can&apos;t see the right role?{" "}
           <Link href="/contact" className="font-bold text-plum underline">

@@ -68,11 +68,11 @@ export default function Header() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="shrink-0" aria-label="Mirabilia home">
             <Image
-              src="/logo.png"
+              src="/logo-mirabilia.png"
               alt="Mirabilia"
-              width={187}
-              height={44}
-              className="h-9 w-auto md:h-10"
+              width={1485}
+              height={776}
+              className="h-14 w-auto md:h-16"
               priority
             />
           </Link>
@@ -95,7 +95,7 @@ export default function Header() {
                     </li>
                   );
                 return (
-                  <li key={g.key} className="group relative">
+                  <li key={g.key} className="group relative hover:z-10">
                     <button
                       type="button"
                       className={linkCls}
@@ -104,7 +104,7 @@ export default function Header() {
                       {g.label}
                       <Chevron className="opacity-60" />
                     </button>
-                    <div className="invisible absolute left-0 top-full translate-y-1 pt-2 opacity-0 transition-[opacity,transform,visibility] duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    <div className="invisible absolute left-0 top-full translate-y-1 pt-2 opacity-0 transition-[opacity,transform,visibility] duration-200 group-has-[:focus-visible]:visible group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                       <ul className="w-72 rounded-3xl bg-white p-2 shadow-[0_20px_40px_-20px_rgba(61,26,74,0.35)]">
                         {navLinks(g).map(([href, label]) => (
                           <li key={href}>
@@ -134,7 +134,7 @@ export default function Header() {
                 aria-expanded={ctaOpen}
                 aria-controls="cta-menu"
                 onClick={() => setCtaOpen((v) => !v)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-leaf px-6 press text-[15px] font-bold text-plum-950 transition-colors hover:bg-[#9cc02c]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sun px-6 press text-[15px] font-bold text-white transition-colors hover:bg-[#d94f1a]"
               >
                 Explore Now{" "}
                 <Chevron
@@ -243,7 +243,7 @@ export default function Header() {
               <Link
                 key={href}
                 href={href}
-                className={`rounded-full py-3 text-center font-bold ${i ? "bg-plum text-white" : "bg-leaf text-plum-950"}`}
+                className={`rounded-full py-3 text-center font-bold ${i ? "bg-plum text-white" : "bg-sun text-white"}`}
               >
                 {label}
               </Link>

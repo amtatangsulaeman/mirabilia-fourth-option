@@ -54,7 +54,7 @@ function DayChips({ id, withFlexible }: { id: string; withFlexible?: boolean }) 
       {days.map((d) => (
         <label key={d} className="cursor-pointer">
           <input type="checkbox" name="care_days" value={d} className="peer sr-only" />
-          <span className="inline-block rounded-full border border-plum-100 bg-white px-4 py-2 text-sm font-semibold peer-checked:border-leaf peer-checked:bg-leaf peer-checked:text-plum-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky">
+          <span className="inline-block rounded-full border border-plum-100 bg-white px-4 py-2 text-sm font-semibold peer-checked:border-sky peer-checked:bg-sky peer-checked:text-plum-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky">
             {d === "Not sure yet" ? d : d.slice(0, 3)}
           </span>
         </label>

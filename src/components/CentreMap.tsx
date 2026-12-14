@@ -54,7 +54,7 @@ export default function CentreMap({ focus }: { focus?: string }) {
         <button
           type="button"
           onClick={locate}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-leaf px-6 py-3 font-bold text-plum-950 hover:bg-[#9cc02c]"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-sun px-6 py-3 font-bold text-white hover:bg-[#d94f1a]"
         >
           {status === "locating" ? "Finding you…" : "Find my nearest centre"}
         </button>
@@ -68,21 +68,21 @@ export default function CentreMap({ focus }: { focus?: string }) {
             const on = c.slug === active;
             return (
               <li key={c.slug}>
-                <div className={`rounded-[2rem] p-5 transition-colors ${on ? "bg-plum text-white" : "bg-plum-50 hover:bg-plum-100"}`}>
+                <div className={`rounded-[2rem] p-5 transition-colors ${on ? "bg-sky-100 ring-2 ring-sky" : "bg-plum-50 hover:bg-plum-100"}`}>
                   <button type="button" onClick={() => setActive(c.slug)} className="w-full text-left" aria-pressed={on}>
-                    <strong className={`block text-lg ${on ? "text-white" : "text-ink"}`}>
+                    <strong className={`block text-lg ${"text-ink"}`}>
                       Mirabilia {c.name}
                       {dist[c.slug] !== undefined && <span className="ml-2 text-sm font-semibold opacity-80">{dist[c.slug].toFixed(1)} km</span>}
                     </strong>
-                    <span className={`text-sm ${on ? "text-plum-100" : ""}`}>
+                    <span className={`text-sm ${""}`}>
                       {c.street}, {c.suburb}
                     </span>
                   </button>
                   <div className="mt-3 flex gap-4 text-sm font-bold">
-                    <Link href={`/${c.slug}`} className={on ? "text-leaf" : "text-plum"}>
+                    <Link href={`/${c.slug}`} className={"text-plum"}>
                       Visit centre →
                     </Link>
-                    <a href={directionsUrl(c)} target="_blank" rel="noopener" className={on ? "text-white" : "text-body"}>
+                    <a href={directionsUrl(c)} target="_blank" rel="noopener" className={"text-body"}>
                       Directions
                     </a>
                   </div>

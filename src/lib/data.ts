@@ -173,6 +173,12 @@ export type Centre = {
    * e.g. { score: 4.8, count: 37, url: 'https://g.page/r/…' }. Leave out until the client confirms.
    */
   rating?: { score: number; count: number; url: string };
+  /**
+   * Centre team shown under "Our [centre] educators" (Centre Director, 2IC, Group Leaders…).
+   * Leave out until the client sends names and photos; the page then shows role placeholders.
+   * e.g. [{ name: 'Jane Smith', role: 'Centre Director', photo: 'staff/caversham-jane.jpg' }]
+   */
+  staff?: { name: string; role: string; photo?: string }[];
 };
 
 export const CENTRES: Centre[] = [
@@ -459,7 +465,7 @@ export const NAV: NavEntry[] = [
     ['/a-day-at-mirabilia', 'A Day at Mirabilia'],
     ['/our-spaces', 'Learning Spaces & Child Safety'],
   ] },
-  { label: 'Families', key: 'families', items: [['/childcare-subsidy', 'Child Care Subsidy (CCS)'], ['/inclusive-care', 'Inclusive Care'], ['/family-benefits', 'Family Benefits']] },
+  { label: 'Families', key: 'families', items: [['/childcare-subsidy', 'Child Care Subsidy (CCS)'], ['/inclusive-care', 'Inclusive Care'], ['/family-benefits', 'Family Benefits'], ['/blog', 'Blog']] },
   { label: 'Our Story', key: 'story', href: '/our-story' },
   { label: 'Careers', key: 'careers', href: '/careers' },
   { label: 'Contact', key: 'contact', href: '/contact' },

@@ -32,7 +32,7 @@ export function PostCard({ post, featured, headingLevel = "h3" }: { post: Post; 
         />
       </div>
       <div className={`flex flex-1 flex-col ${featured ? "p-8 md:p-10" : "p-6"}`}>
-        <span className="self-start rounded-full bg-leaf px-3 py-1 text-xs font-bold text-plum-950">{post.category}</span>
+        <span className="self-start rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky">{post.category}</span>
         <H className={`mt-4 ${featured ? "text-2xl md:text-3xl" : "text-xl"}`}>
           <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
             {post.title}

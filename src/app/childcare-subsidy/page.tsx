@@ -50,7 +50,7 @@ export default function SubsidyPage() {
         eyebrow="Child Care Subsidy (CCS)"
         title={
           <>
-            Quality care, made more <Highlight tone="leaf">accessible</Highlight>
+            Quality care, made more <Highlight tone="sun">accessible</Highlight>
           </>
         }
         lead="The Australian Government’s Child Care Subsidy helps families with the cost of early learning, and our team is here to guide you through it. From understanding your eligibility to setting up your claim through myGov, we’ll help you get the support you’re entitled to, without the stress."
@@ -65,7 +65,7 @@ export default function SubsidyPage() {
       />
 
       <Band>
-        <SectionHeading eyebrow="Eligibility" title={<Marked text="Who can get the CCS?" word="the CCS?" tone="leaf" />} body="The CCS is paid directly to us and comes off the fees you pay. To get it, you must:" />
+        <SectionHeading eyebrow="Eligibility" title={<Marked text="Who can get the CCS?" word="the CCS?" tone="sun" />} body="The CCS is paid directly to us and comes off the fees you pay. To get it, you must:" />
         <div className="mx-auto mt-12 max-w-4xl">
           <TickList items={WHO} />
         </div>
@@ -101,7 +101,7 @@ export default function SubsidyPage() {
       </Band>
 
       <Band tint="cream" id="claim">
-        <SectionHeading eyebrow="How to claim" title={<Marked text="Claiming your CCS in three steps" word="three steps" tone="leaf" />} />
+        <SectionHeading eyebrow="How to claim" title={<Marked text="Claiming your CCS in three steps" word="three steps" tone="sun" />} />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           <IconCard icon="pencil" tone="plum" title="1. Apply online">Apply through your Services Australia account via myGov.</IconCard>
           <IconCard icon="magnifier" tone="sky" title="2. Check eligibility">Use the Services Australia eligibility tool if you’re unsure what you can receive.</IconCard>

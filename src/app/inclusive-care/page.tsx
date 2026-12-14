@@ -29,14 +29,14 @@ export default function InclusiveCarePage() {
         eyebrow="Inclusive Care"
         title={
           <>
-            One fee. <Highlight tone="leaf">Everything</Highlight> included.
+            One fee. <Highlight tone="sun">Everything</Highlight> included.
           </>
         }
         lead="We believe exceptional care should come without hidden extras. Our all-inclusive fee covers everything your child needs for a full, enriching day, so there are no surprise costs and no lists to pack."
       />
 
       <Band>
-        <SectionHeading eyebrow="Your fee includes" title={<Marked text="Nothing extra to pay, nothing extra to pack" word="to pack" tone="leaf" />} />
+        <SectionHeading eyebrow="Your fee includes" title={<Marked text="Nothing extra to pay, nothing extra to pack" word="to pack" tone="sun" />} />
         <div className="mx-auto mt-12 max-w-4xl">
           <ul className="grid gap-3 md:grid-cols-2">
             {INCLUDES.map(([icon, tone, text]) => (

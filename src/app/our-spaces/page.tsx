@@ -74,14 +74,14 @@ export default function SpacesPage() {
         eyebrow="Physical Learning Spaces"
         title={
           <>
-            Designed as the <Highlight tone="leaf">“third teacher”</Highlight>
+            Designed as the <Highlight tone="sun">“third teacher”</Highlight>
           </>
         }
         lead="Our indoor and outdoor environments are thoughtfully designed to spark wonder, support independence, and invite safe exploration."
       />
 
       <Band>
-        <Split photo={["centre-playground.jpg", "Grassy yard with a climbing tower and garden paths"]} eyebrow="Indoor & outdoor" title={<Marked text="Warm, homelike spaces that invite discovery" word="discovery" tone="leaf" />} tone="sky">
+        <Split photo={["centre-playground.jpg", "Grassy yard with a climbing tower and garden paths"]} eyebrow="Indoor & outdoor" title={<Marked text="Warm, homelike spaces that invite discovery" word="discovery" tone="sun" />} tone="sky">
           <p>Viewing the environment as the “third teacher,” we create warm, homelike spaces filled with natural materials, open-ended resources, and inviting nature-play areas that adapt to children’s evolving interests.</p>
           <p>Every room is intentionally laid out with clear sightlines and accessible learning zones, empowering children to take healthy, age-appropriate risks, build physical confidence, and connect deeply with the natural world.</p>
         </Split>
@@ -95,12 +95,12 @@ export default function SpacesPage() {
       <Band tint="cream" id="health-safety">
         <SectionHeading
           eyebrow="Commitment to Health & Safety"
-          title={<Marked text="Our unwavering commitment to health & child safety" word="child safety" tone="leaf" />}
+          title={<Marked text="Our unwavering commitment to health & child safety" word="child safety" tone="sun" />}
           body="Your child’s physical, emotional, and digital safety is the foundation of everything we do. Aligned with the National Quality Standard (Quality Area 2) and Australia’s strengthened National Principles for Child Safe Organisations, child safety at Mirabilia is never a tick-box exercise. It is embedded into our daily culture and CIRCLE values."
         />
         <ul className="mt-12 flex flex-wrap justify-center gap-5">
           {HEALTH.map(([t, d], i) => (
-            <li key={t} className="w-full rounded-[2.5rem] bg-white p-7 shadow-soft md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
+            <li key={t} className="w-full rounded-[2.5rem] border-2 border-plum-100 bg-white p-7 md:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
               <span className={`flex h-16 w-16 items-center justify-center rounded-[2rem] ${toneSoft[TONES[i]]} ${toneText[TONES[i]]}`} aria-hidden>
                 <Icon name={HEALTH_ICONS[i]} className="h-8 w-8" />
               </span>

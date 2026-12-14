@@ -19,7 +19,7 @@ export default function ContactPage() {
         crumbs={CRUMBS}
         title={
           <>
-            Contact <Highlight tone="leaf">us</Highlight>
+            Contact <Highlight tone="sun">us</Highlight>
           </>
         }
         lead="Each Mirabilia centre is a warm, welcoming space where children are known, valued and inspired. Whether you’re exploring early learning for the first time or ready to take the next step, our friendly team is here to help. Reach out with any question, big or small, and we’ll be in touch to support you and your family."
@@ -29,7 +29,7 @@ export default function ContactPage() {
         <ContactAside />
       </Container>
       <Band id="locations">
-        <SectionHeading title={<Marked text="Our four centres" word="four centres" tone="leaf" />} body="Find the one closest to you, get directions, or book a tour there." />
+        <SectionHeading title={<Marked text="Our four centres" word="four centres" tone="sun" />} body="Find the one closest to you, get directions, or book a tour there." />
         <CentreMap />
       </Band>
     </>

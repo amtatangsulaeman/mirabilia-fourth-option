@@ -9,7 +9,7 @@ export const toTone = (c: Color | Tone): Tone =>
   (c as Tone);
 
 export const toneBg: Record<Tone, string> = {
-  leaf: "bg-leaf text-plum-950",
+  leaf: "bg-sun text-white",
   sun: "bg-sun text-white",
   sky: "bg-sky text-white",
   rose: "bg-rose text-white",
@@ -40,23 +40,25 @@ const toneFill: Record<Tone, string> = {
   plum: "#812990",
 };
 
-/** A word set on a hand-drawn blob, like a marker swipe behind the text. */
-export function Highlight({ children, tone = "leaf" }: { children: ReactNode; tone?: Tone }) {
-  const light = tone === "leaf";
+/**
+ * Two overlapping marker strokes behind the whole word, with contrasting text,
+ * slightly offset and tilted so it reads as hand-drawn.
+ */
+export function Highlight({ children, tone = "sun" }: { children: ReactNode; tone?: Tone }) {
   return (
-    <span className="relative inline-block whitespace-nowrap px-[0.35em]">
+    <span className="relative inline-block whitespace-nowrap px-[0.3em]">
       <svg
         aria-hidden
-        viewBox="0 0 200 60"
+        viewBox="0 0 240 40"
         preserveAspectRatio="none"
-        className="absolute inset-x-0 -inset-y-[0.08em] -z-0 h-[calc(100%+0.16em)] w-full"
+        className="absolute -left-[0.1em] -top-[0.2em] h-[calc(100%+0.42em)] w-[calc(100%+0.25em)] -rotate-[1.5deg]"
       >
-        <path
-          d="M8 14C40 4 120 2 186 6c10 1 14 10 12 22-2 14-4 22-14 26-50 6-120 6-168 2C4 54 0 44 2 32 3 22 2 16 8 14Z"
-          fill={toneFill[tone]}
-        />
+        <g fill={toneFill[tone]}>
+          <path opacity="0.85" d="M8 6c70-4 150-3 226 2l-3 14C160 20 80 21 6 24Z" />
+          <path opacity="0.85" d="M4 20c80-3 160-3 232 0l-4 15c-80 3-150 3-226-1Z" />
+        </g>
       </svg>
-      <span className={`relative ${light ? "text-plum-950" : "text-white"}`}>{children}</span>
+      <span className={`relative ${tone === "leaf" ? "text-plum-950" : "!text-white"}`}>{children}</span>
     </span>
   );
 }
@@ -163,7 +165,7 @@ export function Blob({ tone = "leaf", className = "" }: { tone?: Tone; className
 }
 
 /** Heading text with one key word or phrase highlighted. Defaults to the last word. */
-export function Marked({ text, word, tone = "leaf" }: { text: string; word?: string; tone?: Tone }) {
+export function Marked({ text, word, tone = "sun" }: { text: string; word?: string; tone?: Tone }) {
   const key = word && text.includes(word) ? word : text.split(" ").pop() ?? text;
   const at = text.lastIndexOf(key);
   return (

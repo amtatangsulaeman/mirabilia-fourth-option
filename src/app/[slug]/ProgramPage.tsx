@@ -20,7 +20,7 @@ export default function ProgramPage({ program: p }: { program: Program }) {
         title={
           <>
             {before}
-            <Highlight tone={tone === "plum" ? "leaf" : tone}>{mark}</Highlight>
+            <Highlight tone={tone === "plum" ? "sun" : tone}>{mark}</Highlight>
             {after}
           </>
         }
@@ -56,7 +56,7 @@ export default function ProgramPage({ program: p }: { program: Program }) {
 
       <GradientBand>
         <h2 className="text-center text-3xl text-white md:text-[2.6rem]">
-          Why families <Highlight tone="leaf">love</Highlight> {p.name}
+          Why families <Highlight tone="sun">love</Highlight> {p.name}
         </h2>
         <div className="mt-12">
           <FeatureCards items={d.why} onDark />
@@ -73,7 +73,7 @@ export default function ProgramPage({ program: p }: { program: Program }) {
       <CtaBand heading="Join us!" text={d.join} primary={["/enquire-now", "Enquire now"]} secondary={["/book-a-tour", "Book a tour"]} />
 
       <Band tint="plum">
-        <SectionHeading title={<Marked text="More Squad Programs" word="Squad Programs" tone="leaf" />} />
+        <SectionHeading title={<Marked text="More Squad Programs" word="Squad Programs" tone="sun" />} />
         <div className="mt-12">
           <ProgramCards exclude={p.slug} />
         </div>

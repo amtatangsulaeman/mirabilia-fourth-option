@@ -1,10 +1,22 @@
 import Link from "next/link";
+import Image from "next/image";
 import { AGES, EMAIL, HOURS, PHONE, PHONE_HREF, centreFaq, directionsUrl, pullQuoteFor, type Centre } from "@/lib/data";
-import { Band, Button, Container, CtaStrip, PageHero, SectionHeading, Split, VideoSlot, type Crumb } from "@/components/ui";
+import { Band, Button, Container, CtaStrip, PageHero, photoSrc, SectionHeading, Split, VideoSlot, type Crumb } from "@/components/ui";
 import { ChildSafety, FaqSection, Gallery, PageNav, PullQuote, ReviewsSection, TourSection } from "@/components/sections";
 import CentreMap from "@/components/CentreMap";
 import { Icon } from "@/components/icons";
-import { Highlight, toTone, Marked } from "@/components/shapes";
+import { Highlight, toTone, Marked, type Tone } from "@/components/shapes";
+
+// Each centre gets its own pastel hero so families notice when they switch centre.
+const HERO: Record<string, [bg: string, tone: Tone]> = {
+  caversham: ["bg-plum-100", "plum"],
+  byford: ["bg-sky-100", "sky"],
+  citiplace: ["bg-sun-100", "sun"],
+  "champion-lakes": ["bg-rose-100", "rose"],
+};
+
+// Shown until the client sends each centre's real team.
+const STAFF_PLACEHOLDER = ["Centre Director", "2IC", "Group Leader", "Group Leader"].map((role) => ({ name: "", role, photo: undefined as string | undefined }));
 
 const BRING: [string, string][] = [
   ["bottle", "Breast milk or formula"],
@@ -18,7 +30,7 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
   const pull = pullQuoteFor("educators", c.slug);
   const [g1, ...rest] = c.gallery;
   const crumbs: Crumb[] = [["Centres", "/centres"], [`Mirabilia ${c.name}`, `/${c.slug}`]];
-  const tone = toTone(c.color);
+  const [heroBg, heroTone] = HERO[c.slug] ?? ["bg-plum-50", toTone(c.color)];
   const [welcome, ...nameWords] = c.welcome.split(" Mirabilia ");
 
   return (
@@ -27,11 +39,12 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
         crumbs={crumbs}
         title={
           <>
-            {welcome} Mirabilia <Highlight tone={tone === "plum" ? "leaf" : tone}>{nameWords.join(" ") || c.name}</Highlight>
+            {welcome} Mirabilia <Highlight tone={heroTone}>{nameWords.join(" ") || c.name}</Highlight>
           </>
         }
         lead={c.intro}
-        tone={tone}
+        tone={heroTone}
+        bg={heroBg}
         photo={c.hero}
         photo2={g1}
         actions={
@@ -90,7 +103,7 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
       </section>
 
       <Band>
-        <Split photo={rest[0] ?? c.hero} title={`Our ${c.name} educators`} tone={tone}>
+        <Split photo={rest[0] ?? c.hero} title={`Our ${c.name} educators`} tone={heroTone}>
           <p>Our team of educators are committed and passionate about making sure your child is safe, nurtured and cared for every day.</p>
           <p>
             Children are encouraged to engage in interest-led play that creates learning and meaningful experiences. Our educators seek out diverse learning
@@ -103,6 +116,29 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
             </Link>
           </p>
         </Split>
+
+        <div className="mt-16">
+          <h3 className="text-center text-2xl md:text-3xl">
+            <Marked text={`Meet the ${c.name} team`} word="team" tone={heroTone} />
+          </h3>
+          <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4">
+            {(c.staff ?? STAFF_PLACEHOLDER).map((s, i) => (
+              <li key={s.name + s.role + i} className="text-center">
+                {s.photo ? (
+                  <div className="relative mx-auto aspect-square w-full max-w-[160px] overflow-hidden rounded-full">
+                    <Image src={photoSrc(s.photo)} alt={s.name} fill sizes="160px" className="object-cover" />
+                  </div>
+                ) : (
+                  <div className="mx-auto flex aspect-square w-full max-w-[160px] items-center justify-center rounded-full border-2 border-dashed border-plum-100 bg-plum-50 px-3 text-xs font-semibold text-plum/60" aria-hidden>
+                    Photo coming soon
+                  </div>
+                )}
+                <p className="mt-3 font-bold text-ink">{s.name || "Name coming soon"}</p>
+                <p className="text-sm text-plum">{s.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Band>
 
       <Band tint="cream">
@@ -112,7 +148,7 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
               <Icon name="camera" className="h-7 w-7" />
             </span>
             <h2 className="mt-5 text-2xl md:text-3xl">
-              You and <Highlight tone="leaf">your child</Highlight>
+              You and <Highlight tone="sun">your child</Highlight>
             </h2>
             <p className="mt-4 text-lg leading-relaxed">
               We use <strong>Storypark</strong>. Information on the daily routine is provided, including feeding, toileting and sleep times.
@@ -137,7 +173,7 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
 
       {rest.length > 2 && (
         <Band>
-          <SectionHeading title={<Marked text="A peek inside" word="inside" tone="leaf" />} />
+          <SectionHeading title={<Marked text="A peek inside" word="inside" tone="sun" />} />
           <div className="mt-12 pb-6">
             <Gallery photos={c.gallery} />
           </div>

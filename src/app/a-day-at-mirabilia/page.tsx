@@ -95,7 +95,7 @@ export default function DayPage() {
           })}
         </ol>
         <div className="mx-auto mt-24 max-w-4xl lg:mt-32">
-          <Panel tone="leaf" meta="A note for Nursery families" title="Your baby’s routine comes first">
+          <Panel tone="sky" meta="A note for Nursery families" title="Your baby’s routine comes first">
             <p>For our youngest learners (0–2 years), your baby’s unique home routine always comes first. Feeds, bottles, cuddles, and sleeps happen whenever your child needs them, supported by dedicated primary educators.</p>
           </Panel>
         </div>

@@ -35,7 +35,7 @@ export default async function PostPage({ params }: Props) {
         <header className="bg-plum-50 pb-24 pt-12">
           <Container className="max-w-4xl">
             <Breadcrumbs trail={crumbs} />
-            <span className="inline-block rounded-full bg-leaf px-3 py-1 text-xs font-bold text-plum-950">{post.category}</span>
+            <span className="inline-block rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky">{post.category}</span>
             <h1 className="mt-4 text-4xl md:text-5xl">{post.title}</h1>
             <p className="mt-5 text-lg leading-relaxed">{post.description}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
@@ -100,7 +100,7 @@ export default async function PostPage({ params }: Props) {
 
       {related.length > 0 && (
         <Band tint="plum" className="mt-16">
-          <SectionHeading title={<Marked text="Keep reading" word="reading" tone="leaf" />} />
+          <SectionHeading title={<Marked text="Keep reading" word="reading" tone="sun" />} />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <PostCard post={p} key={p.slug} />

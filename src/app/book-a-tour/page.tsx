@@ -26,7 +26,7 @@ export default function BookTourPage() {
       />
 
       <Band>
-        <SectionHeading title={<Marked text="What happens on a tour?" word="on a tour?" tone="leaf" />} />
+        <SectionHeading title={<Marked text="What happens on a tour?" word="on a tour?" tone="sun" />} />
         <div className="mt-12">
           <FeatureCards
             items={[

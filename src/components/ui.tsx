@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Photo as PhotoT } from "@/lib/data";
 import { Cloud, Squiggle, Star, Wave, type Tone } from "./shapes";
+import StickyCrumbs from "./StickyCrumbs";
 
 export const photoSrc = (file: string) => (file.startsWith("/") ? file : `/photos/${file}`);
 
@@ -12,7 +13,7 @@ type BtnProps = { href: string; children: ReactNode; variant?: "primary" | "leaf
 
 const variants = {
   primary: "bg-plum text-white hover:bg-plum-700",
-  leaf: "bg-leaf text-plum-950 hover:bg-[#9cc02c]",
+  leaf: "bg-sun text-white hover:bg-[#d94f1a]",
   outline: "border-2 border-plum text-plum hover:bg-plum hover:text-white",
   white: "bg-white text-plum hover:bg-plum-50",
 };
@@ -82,7 +83,7 @@ export function FramedImage({ photo, className = "", priority = false, aspect = 
 }
 
 /** Photo beside text. */
-export function Split({ photo, media, eyebrow, title, children, flip, tone = "leaf", cta }: {
+export function Split({ photo, media, eyebrow, title, children, flip, tone = "sun", cta }: {
   photo: PhotoT; media?: ReactNode; eyebrow?: string; title: ReactNode; children: ReactNode; flip?: boolean; tone?: Tone; cta?: [href: string, label: string];
 }) {
   return (
@@ -111,13 +112,24 @@ export function Split({ photo, media, eyebrow, title, children, flip, tone = "le
 }
 
 export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
+  return (
+    <>
+      <CrumbList trail={trail} className="mb-5" />
+      <StickyCrumbs>
+        <CrumbList trail={trail} label="Breadcrumb (sticky)" className="[&_ol]:flex-nowrap [&_ol]:overflow-x-auto [&_ol]:whitespace-nowrap [&_ol]:[scrollbar-width:none]" />
+      </StickyCrumbs>
+    </>
+  );
+}
+
+function CrumbList({ trail, className = "", label = "Breadcrumb" }: { trail: Crumb[]; className?: string; label?: string }) {
   const items: Crumb[] = [["Home", "/"], ...trail];
   return (
-    <nav aria-label="Breadcrumb" className="mb-5 text-sm">
+    <nav aria-label={label} className={`text-sm ${className}`}>
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map(([name, path], i) => (
           <li key={path + i} className="flex items-center gap-2">
-            {i > 0 && <span aria-hidden className="text-plum/40">/</span>}
+            {i > 0 && <span aria-hidden className="text-plum/50">&gt;</span>}
             {i < items.length - 1 ? (
               <Link href={path} className="font-semibold text-body hover:text-plum">
                 {name}
@@ -135,17 +147,18 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
 }
 
 /** Inner-page header on a soft band with a wave edge. */
-export function PageHero({ title, eyebrow, lead, photo, photo2, crumbs, actions, tone = "leaf" }: {
-  title: ReactNode; eyebrow?: string; lead?: ReactNode; photo?: PhotoT; photo2?: PhotoT; crumbs?: Crumb[]; actions?: ReactNode; tone?: Tone;
+export function PageHero({ title, eyebrow, lead, photo, photo2, crumbs, actions, tone = "sun", bg = "bg-plum-50" }: {
+  title: ReactNode; eyebrow?: string; lead?: ReactNode; photo?: PhotoT; photo2?: PhotoT; crumbs?: Crumb[]; actions?: ReactNode; tone?: Tone; bg?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-plum-50">
+    <section className={`relative overflow-hidden ${bg}`}>
       <Star className="animate-float absolute left-[5%] top-10 hidden w-8 md:block" tone="sun" />
       <Squiggle className="absolute right-[6%] top-10 hidden w-24 md:block" tone="sky" />
       <Container className={`relative grid items-center gap-12 py-12 md:py-16 ${photo ? "lg:grid-cols-[1.05fr_1fr]" : ""}`}>
         <div className={photo ? "" : "mx-auto max-w-3xl text-center [&_ol]:justify-center"}>
           {crumbs && <Breadcrumbs trail={crumbs} />}
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+          {/* Skip the eyebrow when it only repeats the current breadcrumb. */}
+          {eyebrow && eyebrow !== crumbs?.at(-1)?.[0] && <Eyebrow>{eyebrow}</Eyebrow>}
           <h1 className="text-4xl md:text-5xl lg:text-[3.3rem]">{title}</h1>
           {lead && <div className="mt-6 text-lg leading-relaxed">{lead}</div>}
           {actions && <div className={`mt-8 flex flex-wrap items-center gap-3 ${photo ? "" : "justify-center"}`}>{actions}</div>}
@@ -230,8 +243,8 @@ export function Panel({ children, meta, title, href, tone, className = "" }: {
 /** Wide call-to-action card used at the end of most pages. */
 export function CtaStrip({ text, cta = ["/enquire-now", "Make an Enquiry"] }: { text: ReactNode; cta?: [string, string] }) {
   return (
-    <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[3rem] bg-plum px-7 py-10 text-white md:flex-row md:items-center md:px-12">
-      <Star tone="leaf" className="animate-float absolute right-6 top-4 w-8 opacity-90" />
+    <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[3rem] bg-plum-100 px-7 py-10 text-ink md:flex-row md:items-center md:px-12">
+      <Star tone="sun" className="animate-float absolute right-6 top-4 w-8 opacity-90" />
       <p className="max-w-2xl text-xl font-semibold leading-relaxed">{text}</p>
       <Button href={cta[0]} variant="leaf" className="shrink-0">
         {cta[1]}

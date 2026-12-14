@@ -29,7 +29,7 @@ export default function EnquirePage() {
         <ContactAside />
       </Container>
       <Band id="locations">
-        <SectionHeading title={<Marked text="Our four centres" word="four centres" tone="leaf" />} body="Find the one closest to you, get directions, or book a tour there." />
+        <SectionHeading title={<Marked text="Our four centres" word="four centres" tone="sun" />} body="Find the one closest to you, get directions, or book a tour there." />
         <CentreMap />
       </Band>
     </>

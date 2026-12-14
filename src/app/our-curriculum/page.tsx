@@ -112,7 +112,7 @@ export default function CurriculumPage() {
 
       <Band>
         <div className="grid gap-6 md:grid-cols-2">
-          <Panel tone="leaf" meta="Calendar of Events" title="Active citizenship & living in Australia">
+          <Panel tone="sky" meta="Calendar of Events" title="Active citizenship & living in Australia">
             <p>Our Calendar of Events is far more than a list of special days. It is how we nurture active citizenship and help children understand what it means to belong to a caring, connected Australian community.</p>
             <ul>
               <li><strong>Honouring First Nations heritage:</strong> daily Acknowledgement of Country, Dreaming stories, NAIDOC Week, and National Reconciliation Week.</li>
@@ -137,7 +137,7 @@ export default function CurriculumPage() {
       <Band tint="cream">
         <SectionHeading
           eyebrow="Incursions & Excursions"
-          title={<Marked text="Bringing the community in & exploring beyond our doors" word="our doors" tone="leaf" />}
+          title={<Marked text="Bringing the community in & exploring beyond our doors" word="our doors" tone="sun" />}
           body="Learning comes alive when children connect what they discover in our rooms with the wider world around them."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -153,7 +153,7 @@ export default function CurriculumPage() {
       <Band>
         <div className="grid gap-6 md:grid-cols-3">
           <Panel href="/squad-programs" tone="sun" meta="Squad Programs" title="All-inclusive enrichment every week" />
-          <Panel href="/a-day-at-mirabilia" tone="leaf" meta="A Day at Mirabilia" title="Daily rhythm & mealtimes" />
+          <Panel href="/a-day-at-mirabilia" tone="sky" meta="A Day at Mirabilia" title="Daily rhythm & mealtimes" />
           <Panel href="/our-spaces" tone="rose" meta="Learning Spaces" title="Designed as the “third teacher”" />
         </div>
         <div className="mt-12">

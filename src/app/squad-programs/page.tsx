@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { SQUAD_TOPICS } from "@/lib/squad";
 import { Band, CtaStrip, PageHero, Panel, SectionHeading, Split, type Crumb } from "@/components/ui";
 import { ProgramCards } from "@/components/sections";
-import { Highlight, toneBg, type Tone, Marked } from "@/components/shapes";
+import { Icon } from "@/components/icons";
+import { Highlight, toneSoft, toneText, type Tone, Marked } from "@/components/shapes";
 
 export const metadata: Metadata = {
   title: "Squad Programs: All-Inclusive Enrichment",
@@ -20,7 +21,11 @@ const SESSIONS: [string, string][] = [
   ["Language Classes", "Playful, interactive introductions to new languages and songs that spark cognitive flexibility, cultural curiosity, and respect for our diverse world."],
   ["Internal Cooking Lessons", "Hands-on culinary adventures where children measure, mix, taste, and learn practical nutrition and garden-to-plate skills alongside our educators."],
 ];
-const TONES: Tone[] = ["rose", "leaf", "sky", "sun", "plum", "sun"];
+// Symbol icon per session, in SESSIONS order.
+const SESSION_ICONS = ["feet", "ball", "yoga", "music", "globe", "chef"];
+// Partner logos replace the icon once the client sends them, e.g. "Happy Feet Fitness": "/images/squad/happy-feet.svg".
+const SESSION_LOGOS: Record<string, string> = {};
+const TONES: Tone[] = ["rose", "sky", "plum", "sun", "sky", "sun"];
 const PANEL_TONES = ["leaf", "sun", "sky", "rose"] as const;
 
 export default function SquadPage() {
@@ -44,21 +49,27 @@ export default function SquadPage() {
         <Split photo={["happyfeet-3.jpg", "Children holding the edge of a colourful parachute"]} eyebrow="The Mirabilia SQUAD Program" title={<Marked text="Specialist partners & educator-led studios" word="educator-led studios" tone="sun" />} tone="rose">
           <p>Working alongside our emergent curriculum and CIRCLE core values, our SQUAD sessions nurture physical confidence, creativity, cultural awareness, and lifelong curiosity through a weekly rotation of specialist partners and educator-led studios.</p>
         </Split>
-        <ol className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SESSIONS.map(([t, d], i) => (
             <li key={t} className="rounded-[2.5rem] bg-white p-7 shadow-soft">
-              <span className={`inline-flex h-11 w-11 items-center justify-center rounded-full font-extrabold ${toneBg[TONES[i]]}`}>{i + 1}</span>
+              {SESSION_LOGOS[t] ? (
+                <img src={SESSION_LOGOS[t]} alt={`${t} logo`} className="h-16 w-auto max-w-[160px] object-contain" />
+              ) : (
+                <span className={`flex h-16 w-16 items-center justify-center rounded-[2rem] ${toneSoft[TONES[i]]} ${toneText[TONES[i]]}`} aria-hidden>
+                  <Icon name={SESSION_ICONS[i]} className="h-8 w-8" />
+                </span>
+              )}
               <h3 className="mt-4 text-xl">{t}</h3>
               <p className="mt-2 leading-relaxed">{d}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </Band>
 
       <Band tint="cream">
         <SectionHeading
           eyebrow="Our weekly Program Officers"
-          title={<Marked text="Championing every area of growth" word="growth" tone="leaf" />}
+          title={<Marked text="Championing every area of growth" word="growth" tone="sun" />}
           body="We go beyond a “one-size-fits-all” approach by empowering passionate educators to serve as dedicated Program Officers. Every week, our officers weave specialised, purposeful experiences into each room’s program."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2">

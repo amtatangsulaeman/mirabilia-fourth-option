@@ -216,7 +216,7 @@ export function ChildSafety({ centre }: { centre?: string }) {
         <SectionHeading
           title={
             <>
-              How we keep children <Highlight tone="leaf">safe</Highlight>
+              How we keep children <Highlight tone="sun">safe</Highlight>
             </>
           }
           body={`What happens every day${centre ? ` at Mirabilia ${centre}` : " at every Mirabilia centre"}. Ask us about any of it on your tour, and we’ll show you our child safe policies.`}
@@ -336,19 +336,19 @@ export function TourSection({
   return (
     <section id="tour" className="scroll-mt-28 py-16 md:py-20">
       <Container>
-        <div className="relative grid gap-10 overflow-hidden rounded-[3rem] bg-plum p-6 text-white md:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
-          <Star tone="leaf" className="animate-float absolute left-8 top-8 w-10" />
+        <div className="relative grid gap-10 overflow-hidden rounded-[3rem] bg-plum-100 p-6 text-ink md:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+          <Star tone="sun" className="animate-float absolute left-8 top-8 w-10" />
           <Leaf className="absolute -bottom-3 left-10 w-20 opacity-40" />
           <div className="relative pt-10 lg:pt-14">
-            <h2 className="text-3xl !text-white md:text-4xl">
+            <h2 className="text-3xl md:text-4xl">
               <Marked text={heading} word="hello!" />
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-plum-100">{text}</p>
+            <p className="mt-5 text-lg leading-relaxed text-body">{text}</p>
             <div className="mt-8 space-y-2">
-              <a href={PHONE_HREF} className="block text-2xl font-bold hover:text-leaf">
+              <a href={PHONE_HREF} className="block text-2xl font-bold text-plum hover:text-sun">
                 {PHONE}
               </a>
-              <a href={`mailto:${EMAIL}`} className="block font-semibold text-plum-100 hover:text-leaf">
+              <a href={`mailto:${EMAIL}`} className="block font-semibold text-body hover:text-sun">
                 {EMAIL}
               </a>
             </div>
@@ -365,7 +365,7 @@ export function TourSection({
 export function CtaBand({ heading, text, primary, secondary }: { heading: string; text?: string; primary?: [string, string]; secondary?: [string, string] }) {
   return (
     <Container className="py-16">
-      <div className="relative overflow-hidden rounded-[3rem] bg-leaf-100 px-6 py-14 text-center md:px-16">
+      <div className="relative overflow-hidden rounded-[3rem] bg-sun-100 px-6 py-14 text-center md:px-16">
         <Sun className="animate-float absolute -right-4 -top-4 w-28" />
         <Heart className="absolute bottom-6 left-6 hidden w-10 md:block" />
         <h2 className="mx-auto max-w-2xl text-3xl md:text-4xl">

@@ -89,7 +89,7 @@ export function Acknowledgement() {
       {/* Wavy top edge: page-coloured wave laid over the artwork */}
       <Wave fill="#ffffff" flip className="absolute inset-x-0 -top-px z-[1]" />
       {/* Bottom wave into the footer sits over the artwork too, so the pattern runs right into it */}
-      <Wave fill="#3d1a4a" className="absolute inset-x-0 -bottom-px z-[1]" />
+      <Wave fill="#f3e6f5" className="absolute inset-x-0 -bottom-px z-[1]" />
       <Container className="relative z-[2] flex justify-center pb-24 pt-24 md:pb-36 md:pt-36 lg:justify-end">
         <div className="w-full max-w-xl rounded-[2.5rem] p-8 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] md:p-10" style={{ background: `${VIVID.black}eb` }}>
           <p className="text-sm font-bold tracking-wide" style={{ color: VIVID.yellow }}>
@@ -116,13 +116,13 @@ export default function Footer() {
   return (
     <footer className="mt-10">
       <Acknowledgement />
-      <div className="relative overflow-hidden bg-plum-900 pb-20 text-plum-100 sm:pb-0">
-        <Star tone="leaf" className="absolute right-[10%] top-8 w-8 opacity-80" />
+      <div className="relative overflow-hidden bg-plum-100 pb-20 text-body sm:pb-0">
+        <Star tone="sun" className="absolute right-[10%] top-8 w-8 opacity-80" />
         <Leaf className="absolute -bottom-4 left-4 w-20 opacity-30" />
         <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="inline-block rounded-[1.25rem] bg-white p-3">
-              <Image src="/logo.png" alt="Mirabilia" width={196} height={46} className="h-9 w-auto" />
+              <Image src="/logo-mirabilia.png" alt="Mirabilia" width={1485} height={776} className="h-24 w-auto" />
             </div>
             <p className="mt-5 max-w-xs leading-relaxed">
               Early Learning Education Centre &amp; Kindergarten. A caring, homelike place for Perth&apos;s little wonders.
@@ -132,11 +132,11 @@ export default function Footer() {
           <FooterList title="Curriculum & Programs" links={PROGRAM_LINKS} />
 
           <div>
-            <h3 className="text-lg text-white">Centres</h3>
+            <h3 className="text-lg">Centres</h3>
             <ul className="mt-4 space-y-2.5">
               {CENTRES.map((c) => (
                 <li key={c.slug}>
-                  <Link href={`/${c.slug}`} className="hover:text-leaf">
+                  <Link href={`/${c.slug}`} className="hover:text-sun">
                     {c.name}
                   </Link>
                 </li>
@@ -146,10 +146,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-lg text-white">Get in touch</h3>
+            <h3 className="text-lg">Get in touch</h3>
             <ul className="mt-4 space-y-2.5">
-              <li><a href={PHONE_HREF} className="font-semibold text-white hover:text-leaf">{PHONE}</a></li>
-              <li><a href={`mailto:${EMAIL}`} className="font-semibold text-white hover:text-leaf">{EMAIL}</a></li>
+              <li><a href={PHONE_HREF} className="font-semibold text-plum hover:text-sun">{PHONE}</a></li>
+              <li><a href={`mailto:${EMAIL}`} className="font-semibold text-plum hover:text-sun">{EMAIL}</a></li>
               {(
                 [
                   ["/childcare-subsidy", "Child Care Subsidy"],
@@ -162,17 +162,17 @@ export default function Footer() {
                 ] as [string, string][]
               ).map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className="hover:text-leaf">{label}</Link>
+                  <Link href={href} className="hover:text-sun">{label}</Link>
                 </li>
               ))}
             </ul>
           </div>
         </Container>
 
-        <Container className="flex flex-col items-start justify-between gap-3 border-t border-white/10 py-6 text-sm sm:flex-row sm:items-center">
+        <Container className="flex flex-col items-start justify-between gap-3 border-t border-plum/15 py-6 text-sm sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} Cherub and Co | Mirabilia</p>
           {/* TODO: privacy policy page */}
-          <a href="#" className="hover:text-leaf">Privacy Policy</a>
+          <a href="#" className="hover:text-sun">Privacy Policy</a>
         </Container>
       </div>
     </footer>
@@ -182,11 +182,11 @@ export default function Footer() {
 function FooterList({ title, links }: { title: string; links: [string, string][] }) {
   return (
     <div>
-      <h3 className="text-lg text-white">{title}</h3>
+      <h3 className="text-lg">{title}</h3>
       <ul className="mt-4 space-y-2.5">
         {links.map(([href, label]) => (
           <li key={href}>
-            <Link href={href} className="hover:text-leaf">{label}</Link>
+            <Link href={href} className="hover:text-sun">{label}</Link>
           </li>
         ))}
       </ul>

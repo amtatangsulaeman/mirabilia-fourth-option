@@ -136,3 +136,41 @@ h4 {
     transform: scale(0.97);
   }
 }
+
+/* CIRCLE values: detail entrance and gently bobbing mascot */
+@keyframes value-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+@keyframes mascot-pop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mascot-wiggle {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30%, 50% { transform: rotate(-7deg); }
+  20%, 40% { transform: rotate(7deg); }
+}
+@keyframes mascot-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.06, 0.94); }
+  40% { transform: translateY(-14px) scale(0.97, 1.04); }
+  65% { transform: translateY(0) scale(1.04, 0.96); }
+  80% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes mascot-sway {
+  0%, 100% { transform: rotate(-6deg) translateX(-2px); }
+  50% { transform: rotate(6deg) translateX(2px); }
+}
+
+/* Mascot eyelids (see Mascots.tsx): closed for a blink every few seconds. */
+.mascot .m-lid { transform: scaleY(0); animation: m-lid 4.2s infinite; }
+.mascot .m-lid:nth-child(2) { animation-delay: 0.04s; }
+@keyframes m-lid { 0%, 90%, 100% { transform: scaleY(0); } 93%, 96% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .mascot .m-lid { animation: none; }
+}

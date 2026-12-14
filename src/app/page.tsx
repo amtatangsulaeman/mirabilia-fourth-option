@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Button, Container, SectionHeading, photoSrc } from "@/components/ui";
@@ -12,7 +12,7 @@ const instagram = instagramData as { posts: { src: string; href: string; alt: st
 export const metadata: Metadata = {
   title: { absolute: "Mirabilia | Early Learning Centre & Kindergarten in Perth" },
   description:
-    "Explore Mirabilia, Perthâ€™s trusted early learning centre and kindergarten, where innovative education meets a caring, homelike environment. Book a tour!",
+    "Explore Mirabilia, Perth’s trusted early learning centre and kindergarten, where innovative education meets a caring, homelike environment. Book a tour!",
 };
 
 /**
@@ -40,9 +40,9 @@ const SPACES: [string, string, string][] = [
 ];
 
 const JOURNEYS: [age: string, name: string, photo: string, alt: string, text: string, tone: Tone][] = [
-  ["0â€“2 years", "Nursery", "music-shaker.jpg", "A baby playing with a shaker", "A calm, homelike sanctuary where babies feel safe, cherished and unhurried, with warm bonds that form the foundation for early brain development.", "sun"],
-  ["2â€“3 years", "Toddlers", "water-pouring.jpg", "Toddlers pouring water at the outdoor kitchen", "Channelling a growing sense of â€œI can do it myself!â€ into purposeful, hands-on play, language and friendship.", "leaf"],
-  ["3â€“5 years", "Kindergarten", "table-play.jpg", "An educator and children at a small table", "Led by degree-qualified teachers: child-led inquiry, early literacy, numeracy and STEM, and a confident transition to school.", "sky"],
+  ["0–2 years", "Nursery", "music-shaker.jpg", "A baby playing with a shaker", "A calm, homelike sanctuary where babies feel safe, cherished and unhurried, with warm bonds that form the foundation for early brain development.", "sun"],
+  ["2–3 years", "Toddlers", "water-pouring.jpg", "Toddlers pouring water at the outdoor kitchen", "Channelling a growing sense of “I can do it myself!” into purposeful, hands-on play, language and friendship.", "leaf"],
+  ["3–5 years", "Kindergarten", "table-play.jpg", "An educator and children at a small table", "Led by degree-qualified teachers: child-led inquiry, early literacy, numeracy and STEM, and a confident transition to school.", "sky"],
 ];
 
 const WHY: [string, string][] = [
@@ -61,7 +61,12 @@ const SOCIAL: [name: string, href: string, icon: string][] = [
   ["Facebook", "https://www.facebook.com/mirabiliacaversham/", "M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.2-1.4 1.5-1.4h1.6V4.5c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.2H8v3h2.5V21h3Z"],
 ];
 
-export default function Home() {
+// Pastel card backgrounds, one per pillar logo colour (the "pastel" variant).
+const PILLAR_PASTELS = ["#e3eff9", "#eef6d6", "#fdf4d3", "#feead6"];
+
+// Two pillar-card variants for the client to compare: /  (white) and /?pillars=pastel
+export default async function Home({ searchParams }: { searchParams: Promise<{ pillars?: string }> }) {
+  const pastel = (await searchParams).pillars === "pastel";
   return (
     <>
       {/* Hero: full-bleed video, text in a bar along the bottom over a dark fade */}
@@ -80,7 +85,7 @@ export default function Home() {
         )}
         <Container className="relative z-[1] grid items-end gap-x-16 gap-y-4 pb-[clamp(32px,5vh,56px)] pt-7 md:grid-cols-[1.3fr_1fr]">
           <h1 className="max-w-[16ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.05] !text-white">
-            Growing tomorrow&apos;s <Highlight tone="leaf">leaders</Highlight> together
+            Growing tomorrow&apos;s <Highlight tone="sun">leaders</Highlight> together
           </h1>
           <div>
             <p className="max-w-[44ch] text-lg leading-relaxed text-white/90">
@@ -110,12 +115,16 @@ export default function Home() {
           </div>
           <div className="grid gap-[clamp(20px,2.5vw,32px)] sm:grid-cols-2 lg:ml-[50%] lg:w-[min(1440px,calc(100vw-48px))] lg:-translate-x-1/2 lg:grid-cols-4">
             {PILLARS.map(([word, prefix, , text], i) => (
-              <article key={word} className="rounded-[2.5rem] bg-white p-[clamp(24px,3vw,36px)] shadow-soft">
+              <article
+                key={word}
+                className={`rounded-[2.5rem] border-2 p-7 ${pastel ? "" : "border-plum-100 bg-white"}`}
+                style={pastel ? { background: PILLAR_PASTELS[i], borderColor: `${PILLAR_COLORS[i]}55` } : undefined}
+              >
                 <img src={`/images/pillars/${i + 1}.svg`} alt="" width={72} height={72} className="mb-5 h-[72px] w-[72px] object-contain" />
-                <h3 className="mb-3 mt-1 text-[1.375rem] leading-[1.25]">
+                <h3 className="mb-2 mt-1 text-xl leading-[1.25]">
                   {prefix} <span style={{ color: PILLAR_COLORS[i] }}>{word}</span>
                 </h3>
-                <p className="text-[15px] leading-[1.65]">{text}</p>
+                <p className="leading-relaxed">{text}</p>
               </article>
             ))}
           </div>
@@ -166,7 +175,7 @@ export default function Home() {
                 Growing with your child, every <Highlight tone="sky">step</Highlight> of the way
               </>
             }
-            body="From their very first days with us to the exciting transition to school, every childâ€™s learning journey at Mirabilia is unique. Our educators nurture each stage of development with programs tailored to every age group, building confidence, independence and a lifelong love of learning along the way."
+            body="From their very first days with us to the exciting transition to school, every child’s learning journey at Mirabilia is unique. Our educators nurture each stage of development with programs tailored to every age group, building confidence, independence and a lifelong love of learning along the way."
           />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {JOURNEYS.map(([age, name, src, alt, text, tone]) => (
@@ -188,10 +197,11 @@ export default function Home() {
               <h3 className="mt-2 text-2xl">All-inclusive enrichment every week</h3>
               <p className="mt-3 leading-relaxed text-ink">Happy Feet Fitness, Planet Soccer, Yoganastics, Performing Arts, language classes and cooking lessons, 100% included in your daily fees.</p>
             </Link>
-            <Link href="/a-day-at-mirabilia" className="rounded-[2.5rem] bg-sun-100 p-8 transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(61,26,74,0.5)]">
+            <Link href="/a-day-at-mirabilia" className="press relative z-10 block rounded-[2.5rem] bg-sun-100 p-8 transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(61,26,74,0.5)]">
               <p className="text-sm font-bold text-plum">A Day at Mirabilia</p>
               <h3 className="mt-2 text-2xl">A gentle, responsive rhythm</h3>
               <p className="mt-3 leading-relaxed text-ink">A predictable yet flexible day, from warm welcomes and morning gatherings to family-style lunches, rest and calm farewells.</p>
+              <span className="mt-4 inline-block font-bold text-plum">See a day at Mirabilia →</span>
             </Link>
           </div>
           <div className="mt-10 text-center">
@@ -205,7 +215,7 @@ export default function Home() {
         <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
           <div className="lg:sticky lg:top-32">
             <h2 className="text-3xl md:text-[2.6rem]">
-              Why families choose <Highlight tone="leaf">Mirabilia</Highlight>
+              Why families choose <Highlight tone="sun">Mirabilia</Highlight>
             </h2>
             <p className="mt-5 text-lg leading-relaxed">Exceptional care, without the extras. Here is what every family gets, at every one of our centres.</p>
             <div className="relative my-8 aspect-[4/3] overflow-hidden rounded-[2.5rem]">
@@ -229,7 +239,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <ReviewsSection heading="Loved by our families" lead="Hear from the parents and carers who have made Mirabilia part of their childâ€™s story." />
+      <ReviewsSection heading="Loved by our families" lead="Hear from the parents and carers who have made Mirabilia part of their child’s story." />
 
       {/* Social links (no embedded feed) */}
       <section id="social" className="py-16 md:py-24">
