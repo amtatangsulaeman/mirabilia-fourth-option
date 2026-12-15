@@ -39,7 +39,10 @@ export default function CentrePage({ centre: c }: { centre: Centre }) {
         crumbs={crumbs}
         title={
           <>
-            {welcome} Mirabilia <Highlight tone={heroTone}>{nameWords.join(" ") || c.name}</Highlight>
+            {welcome}{" "}
+            <span className="lg:block">
+              Mirabilia <Highlight tone={heroTone}>{nameWords.join(" ") || c.name}</Highlight>
+            </span>
           </>
         }
         lead={c.intro}

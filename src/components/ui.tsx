@@ -154,7 +154,7 @@ export function PageHero({ title, eyebrow, lead, photo, photo2, crumbs, actions,
     <section className={`relative overflow-hidden ${bg}`}>
       <Star className="animate-float absolute left-[5%] top-10 hidden w-8 md:block" tone="sun" />
       <Squiggle className="absolute right-[6%] top-10 hidden w-24 md:block" tone="sky" />
-      <Container className={`relative grid items-center gap-12 py-12 md:py-16 ${photo ? "lg:grid-cols-[1.05fr_1fr]" : ""}`}>
+      <Container className={`relative grid items-center gap-12 py-12 md:py-16 ${photo ? "lg:grid-cols-[1.3fr_1fr] lg:gap-10" : ""}`}>
         <div className={photo ? "" : "mx-auto max-w-3xl text-center [&_ol]:justify-center"}>
           {crumbs && <Breadcrumbs trail={crumbs} />}
           {/* Skip the eyebrow when it only repeats the current breadcrumb. */}

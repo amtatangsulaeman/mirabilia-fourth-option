@@ -29,7 +29,7 @@ export default function InclusiveCarePage() {
         eyebrow="Inclusive Care"
         title={
           <>
-            One fee. <Highlight tone="sun">Everything</Highlight> included.
+            One fee. <Highlight tone="sun">Everything included.</Highlight>
           </>
         }
         lead="We believe exceptional care should come without hidden extras. Our all-inclusive fee covers everything your child needs for a full, enriching day, so there are no surprise costs and no lists to pack."

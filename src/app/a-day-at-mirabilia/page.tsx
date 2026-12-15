@@ -54,7 +54,7 @@ export default function DayPage() {
         eyebrow="A Day at Mirabilia"
         title={
           <>
-            A gentle, responsive <Highlight tone="sun">rhythm</Highlight>
+            A gentle, <Highlight tone="sun">responsive rhythm</Highlight>
           </>
         }
         lead="We follow a predictable yet flexible daily rhythm rather than a rigid timetable. A familiar flow helps children feel emotionally secure and confident, while leaving plenty of unhurried space for deep play, individual sleep and feeding cues, and spontaneous curiosity."

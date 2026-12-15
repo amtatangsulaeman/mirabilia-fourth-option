@@ -39,7 +39,7 @@ export default function SquadPage() {
         eyebrow="Squad Programs"
         title={
           <>
-            All-inclusive <Highlight tone="sky">enrichment</Highlight> every week
+            All-inclusive <Highlight tone="sky">enrichment</Highlight> <span className="lg:block">every week</span>
           </>
         }
         lead="Every child deserves access to rich, inspiring specialist experiences, which is why our signature SQUAD Enrichment Program is 100% included in your daily fees, with no hidden extras or add-on costs."
