@@ -37,7 +37,7 @@ export const SQUAD_TOPICS: SquadTopic[] = [
     summary: 'Celebrating the rich multicultural heritage of our families and local communities.',
     body: [
       'Our CALD Officer celebrates the rich multicultural heritage of our families and local Western Australian communities, ensuring every child sees their culture, home language, and traditions valued.',
-      'Playful language classes and family traditions shared in our rooms spark cognitive flexibility, cultural curiosity, and respect for our diverse world.',
+      'Songs, stories and family traditions shared in our rooms spark cognitive flexibility, cultural curiosity, and respect for our diverse world.',
     ],
   },
   {

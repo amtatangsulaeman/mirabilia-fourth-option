@@ -3,16 +3,15 @@
 import Mascot from "./Mascots";
 import { useEffect, useRef, useState } from "react";
 
-// Mascots use the client's Mirabilia animals artwork (Mascots.tsx); which animal stands for
-// which value is a placeholder until the client confirms. Colours follow the official C.I.R.C.L.E wordmark. Descriptions are drafts; R and the
-// second C are still to be confirmed with Kayra.
+// The CIRCLE Friends: animal and name per value as confirmed by the client. Colours follow the
+// official C.I.R.C.L.E wordmark. Descriptions are drafts.
 const VALUES = [
-  { letter: "C", word: "Caring", mascot: "koala", move: "bob", color: "#812990", text: "We look after one another, showing kindness and empathy to our friends, families, educators and the world around us." },
-  { letter: "I", word: "Integrity", mascot: "lizard", move: "wiggle", color: "#2484c5", text: "We are honest and fair, and we do the right thing even when no one is watching." },
-  { letter: "R", word: "Respect", mascot: "kangaroo", move: "hop", color: "#5fae3a", text: "We value every person, our differences and our environment, and treat each other the way we would like to be treated." },
-  { letter: "C", word: "Collaboration", mascot: "cockatoo", move: "sway", color: "#acd03b", text: "We play, share and solve problems together, knowing that we can achieve more as a team." },
-  { letter: "L", word: "Learn", mascot: "lorikeet", move: "hop", color: "#f2a516", text: "We stay curious, ask questions and try new things, discovering something new every day." },
-  { letter: "E", word: "Empowered", mascot: "platypus", move: "wiggle", color: "#c8225c", text: "We believe in ourselves, make choices and have a voice, growing the confidence to take on new challenges." },
+  { letter: "C", word: "Caring", mascot: "koala", friend: "Cleo the Caring Koala", move: "bob", color: "#812990", text: "We look after one another, showing kindness and empathy to our friends, families, educators and the world around us." },
+  { letter: "I", word: "Integrity", mascot: "iguana", friend: "Iggy the Honest Iguana", move: "wiggle", color: "#2484c5", text: "We are honest and fair, and we do the right thing even when no one is watching." },
+  { letter: "R", word: "Respect", mascot: "kangaroo", friend: "Rory the Respectful Roo", move: "hop", color: "#5fae3a", text: "We value every person, our differences and our environment, and treat each other the way we would like to be treated." },
+  { letter: "C", word: "Collaboration", mascot: "cockatoo", friend: "Coco the Collaborative Cockatoo", move: "sway", color: "#acd03b", text: "We play, share and solve problems together, knowing that we can achieve more as a team." },
+  { letter: "L", word: "Learn", mascot: "lorikeet", friend: "Lulu the Learning Lorikeet", move: "hop", color: "#f2a516", text: "We stay curious, ask questions and try new things, discovering something new every day." },
+  { letter: "E", word: "Empowered", mascot: "emu", friend: "Ellie the Empowering Emu", move: "wiggle", color: "#c8225c", text: "We believe in ourselves, make choices and have a voice, growing the confidence to take on new challenges." },
 ];
 
 const MOVES: Record<string, string> = {
@@ -107,9 +106,9 @@ export default function CircleValues() {
             </g>
           );
         })}
-        {/* Official "Our Value C.I.R.C.L.E" logo in the middle (swap for the HD file when it arrives). */}
+        {/* Official "Our Value C.I.R.C.L.E" logo (HD, transparent) in the middle. */}
         <image
-          href="/images/circle-values.jpg"
+          href="/images/circle-values.png"
           x={C - (R_IN - 3)}
           y={C - (R_IN - 3)}
           width={(R_IN - 3) * 2}
@@ -126,15 +125,18 @@ export default function CircleValues() {
           <div className="flex items-center gap-5">
             {/* Animated mascot: pops in when its value is picked, then keeps moving in its own way. */}
             <span className="block h-36 w-32 shrink-0 animate-[mascot-pop_600ms_cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:animate-none">
-              <Mascot name={v.mascot} bg={`${v.color}2e`} move={`motion-reduce:animate-none ${MOVES[v.move]}`} title={`${v.mascot} mascot for ${v.word}`} className="h-full w-full" />
+              <Mascot name={v.mascot} bg={`${v.color}2e`} move={`motion-reduce:animate-none ${MOVES[v.move]}`} title={v.friend} className="h-full w-full" />
             </span>
             {/* The word's first letter is its CIRCLE letter, set large in the value colour. */}
+            <div>
             <h3 className="text-3xl leading-none md:text-4xl">
               <span className="text-6xl font-extrabold md:text-7xl" style={{ color: v.color }}>
                 {v.word[0]}
               </span>
               {v.word.slice(1)}
             </h3>
+            <p className="mt-2 text-sm font-bold text-plum">Meet {v.friend}</p>
+            </div>
           </div>
           <p className="mt-5 text-lg leading-relaxed text-body">{v.text}</p>
         </div>

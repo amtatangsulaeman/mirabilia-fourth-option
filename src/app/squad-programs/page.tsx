@@ -8,7 +8,7 @@ import { Highlight, toneSoft, toneText, type Tone, Marked } from "@/components/s
 export const metadata: Metadata = {
   title: "Squad Programs: All-Inclusive Enrichment",
   description:
-    "Happy Feet Fitness, Planet Soccer, Yoganastics, Performing Arts, language classes and cooking lessons, plus weekly Program Officers. 100% included in your daily fees.",
+    "Happy Feet Fitness, Planet Soccer, Yoganastics, Performing Arts and cooking lessons, plus weekly Program Officers. 100% included in your daily fees.",
 };
 
 const CRUMBS: Crumb[] = [["Curriculum & Programs", "/our-curriculum"], ["Squad Programs", "/squad-programs"]];
@@ -16,16 +16,15 @@ const CRUMBS: Crumb[] = [["Curriculum & Programs", "/our-curriculum"], ["Squad P
 const SESSIONS: [string, string][] = [
   ["Happy Feet Fitness", "Energetic, imaginative movement and dance sessions that build coordination, rhythm, balance, and a joyful love of active play."],
   ["Planet Soccer", "Fun, non-competitive ball skills and teamwork games designed to develop gross-motor confidence, spatial awareness, and sportsmanship."],
-  ["Yoganastics", "Mindful movement, stretching, breathing techniques, and emotional regulation skills that help children find calm, focus, and body awareness."],
+  ["Yoganastics", "Run by Future Champs, these active sessions mix balancing, stretching, tumbling-style moves and fun physical games that build strength, flexibility, coordination and body confidence."],
   ["Performing Arts (Music, Drama & Visual Art)", "Led by our dedicated Performing Arts Teacher, children explore expressive storytelling, rhythm, instruments, dramatic play, and creative visual arts."],
-  ["Language Classes", "Playful, interactive introductions to new languages and songs that spark cognitive flexibility, cultural curiosity, and respect for our diverse world."],
   ["Internal Cooking Lessons", "Hands-on culinary adventures where children measure, mix, taste, and learn practical nutrition and garden-to-plate skills alongside our educators."],
 ];
 // Symbol icon per session, in SESSIONS order.
-const SESSION_ICONS = ["feet", "ball", "yoga", "music", "globe", "chef"];
-// Partner logos replace the icon once the client sends them, e.g. "Happy Feet Fitness": "/images/squad/happy-feet.svg".
-const SESSION_LOGOS: Record<string, string> = {};
-const TONES: Tone[] = ["rose", "sky", "plum", "sun", "sky", "sun"];
+const SESSION_ICONS = ["feet", "ball", "yoga", "music", "chef"]; // fallback when a session has no logo
+// Partner logos replace the icon once the client sends them (Performing Arts and Cooking are run in-house, so they keep their icons), e.g. "Happy Feet Fitness": "/images/squad/happy-feet.svg".
+const SESSION_LOGOS: Record<string, string> = { "Happy Feet Fitness": "/images/squad/happy-feet.png", "Planet Soccer": "/images/squad/planet-soccer.png", Yoganastics: "/images/squad/future-champs.png" };
+const TONES: Tone[] = ["rose", "sky", "plum", "sun", "sky"];
 const PANEL_TONES = ["leaf", "sun", "sky", "rose"] as const;
 
 export default function SquadPage() {
@@ -49,11 +48,11 @@ export default function SquadPage() {
         <Split photo={["happyfeet-3.jpg", "Children holding the edge of a colourful parachute"]} eyebrow="The Mirabilia SQUAD Program" title={<Marked text="Specialist partners & educator-led studios" word="educator-led studios" tone="sun" />} tone="rose">
           <p>Working alongside our emergent curriculum and CIRCLE core values, our SQUAD sessions nurture physical confidence, creativity, cultural awareness, and lifelong curiosity through a weekly rotation of specialist partners and educator-led studios.</p>
         </Split>
-        <ul className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 flex flex-wrap justify-center gap-5">
           {SESSIONS.map(([t, d], i) => (
-            <li key={t} className="rounded-[2.5rem] bg-white p-7 shadow-soft">
+            <li key={t} className="w-full rounded-[2.5rem] bg-white p-7 shadow-soft md:w-[calc(50%-0.625rem)] lg:w-[calc((100%-2.5rem)/3)]">
               {SESSION_LOGOS[t] ? (
-                <img src={SESSION_LOGOS[t]} alt={`${t} logo`} className="h-16 w-auto max-w-[160px] object-contain" />
+                <img src={SESSION_LOGOS[t]} alt={t === "Yoganastics" ? "Future Champs logo" : `${t} logo`} className="h-16 w-auto max-w-[200px] object-contain object-left" />
               ) : (
                 <span className={`flex h-16 w-16 items-center justify-center rounded-[2rem] ${toneSoft[TONES[i]]} ${toneText[TONES[i]]}`} aria-hidden>
                   <Icon name={SESSION_ICONS[i]} className="h-8 w-8" />

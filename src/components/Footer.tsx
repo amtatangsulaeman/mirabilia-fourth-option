@@ -122,11 +122,11 @@ export default function Footer() {
         <Leaf className="absolute -bottom-4 left-4 w-20 opacity-30" />
         <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <div className="inline-block rounded-[1.25rem] bg-white p-3">
-              <Image src="/logo-mirabilia.png" alt="Mirabilia" width={1485} height={776} className="h-24 w-auto" />
+            <div className="max-w-[300px] rounded-[1.25rem] bg-white p-4">
+              <Image src="/logo-mirabilia-full.png" alt="Mirabilia Early Learning Education Centre & Kindergarten" width={1400} height={593} className="h-auto w-full" />
             </div>
             <p className="mt-5 max-w-xs leading-relaxed">
-              Early Learning Education Centre &amp; Kindergarten. A caring, homelike place for Perth&apos;s little wonders.
+              A caring, homelike place for Perth&apos;s little wonders.
             </p>
           </div>
 

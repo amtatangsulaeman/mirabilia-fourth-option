@@ -195,7 +195,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
             <Link href="/squad-programs" className="rounded-[2.5rem] bg-sky-100 p-8 transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(61,26,74,0.5)]">
               <p className="text-sm font-bold text-plum">Squad Programs</p>
               <h3 className="mt-2 text-2xl">All-inclusive enrichment every week</h3>
-              <p className="mt-3 leading-relaxed text-ink">Happy Feet Fitness, Planet Soccer, Yoganastics, Performing Arts, language classes and cooking lessons, 100% included in your daily fees.</p>
+              <p className="mt-3 leading-relaxed text-ink">Happy Feet Fitness, Planet Soccer, Yoganastics, Performing Arts and cooking lessons, 100% included in your daily fees.</p>
             </Link>
             <Link href="/a-day-at-mirabilia" className="press relative z-10 block rounded-[2.5rem] bg-sun-100 p-8 transition-shadow hover:shadow-[0_24px_48px_-28px_rgba(61,26,74,0.5)]">
               <p className="text-sm font-bold text-plum">A Day at Mirabilia</p>

@@ -68,11 +68,11 @@ export default function Header() {
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="shrink-0" aria-label="Mirabilia home">
             <Image
-              src="/logo-mirabilia.png"
+              src="/logo-mirabilia-wordmark.png"
               alt="Mirabilia"
-              width={1485}
-              height={776}
-              className="h-14 w-auto md:h-16"
+              width={1400}
+              height={367}
+              className="h-9 w-auto md:h-11"
               priority
             />
           </Link>
