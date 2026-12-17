@@ -197,3 +197,19 @@ p.text-center {
   .mascot .m-lid,
   .mascot .m-part { animation: none; }
 }
+
+/* Header/footer logo: the animals tilt their heads in a wave, then rest; eyes blink now and then. */
+.logo-anim .logo-head { animation: logo-head 4.5s ease-in-out infinite; }
+@keyframes logo-head {
+  0%, 26%, 100% { transform: none; }
+  5% { transform: rotate(-13deg) scale(1.14); }
+  11% { transform: rotate(11deg) scale(1.14); }
+  17% { transform: rotate(-6deg) scale(1.07); }
+  22% { transform: rotate(3deg) scale(1.02); }
+}
+.logo-anim .logo-lid { transform: scaleY(0); animation: logo-lid 5.4s infinite; }
+@keyframes logo-lid { 0%, 92%, 100% { transform: scaleY(0); } 95%, 97% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-anim .logo-head,
+  .logo-anim .logo-lid { animation: none; }
+}

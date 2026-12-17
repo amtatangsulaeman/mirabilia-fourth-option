@@ -496,8 +496,8 @@ export const LEADERSHIP: { key: string; title: string; text: string; people: Lea
     text: 'Our Senior Management Team sets the vision and direction for Mirabilia. With deep experience in early childhood education and a shared passion for quality, they lead with purpose, so that every decision we make puts children and families first.',
     people: [
       { name: 'Clarissa de Fretes', role: 'Approved Provider & Principal Director', photo: 'team/clarissa-de-fretes.jpg' },
-      { name: 'Ditya Kusuma', role: 'Approved Provider' },
-      { name: 'Anrivi Aryoputro', role: 'Finance Director' },
+      { name: 'Ditya Kusuma', role: 'Approved Provider', photo: 'team/ditya-kusuma.jpg' },
+      { name: 'Rivi Aryoputro', role: 'Finance Director', photo: 'team/rivi-aryoputro.jpg' },
     ] },
   { key: 'centre', title: 'Centre Managers',
     text: 'Our Centre Managers are the heart of each centre. They lead their teams with warmth and professionalism, build strong relationships with families and create welcoming environments where children feel safe, valued and inspired to learn.',

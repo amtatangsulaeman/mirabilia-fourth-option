@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import AnimatedLogo from "./AnimatedLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -67,14 +67,7 @@ export default function Header() {
       <header className="sticky top-0 z-50 border-b border-plum-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link href="/" className="shrink-0" aria-label="Mirabilia home">
-            <Image
-              src="/logo-mirabilia-wordmark.png"
-              alt="Mirabilia"
-              width={1400}
-              height={367}
-              className="h-9 w-auto md:h-11"
-              priority
-            />
+            <AnimatedLogo className="h-14 w-auto md:h-16" />
           </Link>
 
           <nav aria-label="Main" className="hidden xl:block">
