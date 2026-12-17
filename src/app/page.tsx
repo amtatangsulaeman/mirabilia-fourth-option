@@ -19,7 +19,8 @@ export const metadata: Metadata = {
  * Hero video loop. The client's team is still filming it: drop the file in /public
  * (e.g. /video/hero.mp4) and set it here. Until then the poster photo shows with a label.
  */
-const HERO_VIDEO = "/videos/byford-2.mp4";
+// 16s, 720p, no audio (~2 MB) cut from byford-2.mp4 so the homepage loads fast on phones.
+const HERO_VIDEO = "/videos/hero-loop.mp4";
 const HERO_POSTER = "/photos/outdoor-discover.jpg";
 
 // Sampled from the pillar logo SVGs; Nurture/Play/Learn darkened slightly for legibility on white.
@@ -70,7 +71,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
   return (
     <>
       {/* Hero: full-bleed video, text in a bar along the bottom over a dark fade */}
-      <section className="relative flex h-[calc(100svh-80px)] min-h-[600px] items-end overflow-hidden bg-plum-950 text-white md:min-h-[560px]">
+      <section className="relative flex h-[calc(100svh-80px)] min-h-[540px] items-end overflow-hidden bg-plum-950 text-white md:min-h-[560px]">
         <div className="absolute inset-0 after:absolute after:inset-0 after:bg-[linear-gradient(180deg,rgba(20,14,30,0)_40%,rgba(20,14,30,0.85)_100%)]">
           {HERO_VIDEO ? (
             <video src={HERO_VIDEO} poster={HERO_POSTER} autoPlay muted loop playsInline aria-hidden className="h-full w-full object-cover" />
@@ -107,7 +108,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ p
         <Container>
           <div className="mx-auto mb-[clamp(40px,6vw,64px)] max-w-[680px] text-center">
             <h2 className="text-[clamp(2rem,4vw,3rem)] leading-[1.15]">
-              A place of <Highlight tone="sun">wonder</Highlight>, discovery and limitless potential
+              A place of <span className="whitespace-nowrap"><Highlight tone="sun">wonder</Highlight>,</span> discovery and limitless potential
             </h2>
             <p className="mt-4 text-xl leading-relaxed">
               At Mirabilia, we believe early childhood is a time of wonder, discovery and limitless potential. Our approach brings together exceptional educators, thoughtfully designed spaces and a genuine partnership with families, so every child feels known, valued and inspired to thrive.

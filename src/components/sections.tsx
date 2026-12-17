@@ -283,7 +283,7 @@ export function FaqSection({ items, heading = "Questions families ask us" }: { i
 
 export function PageNav({ items }: { items: [id: string, label: string][] }) {
   return (
-    <nav aria-label="On this page" className="sticky top-20 z-30 border-b border-plum-100 bg-white/95 backdrop-blur">
+    <nav aria-label="On this page" className="sticky top-20 z-30 transition-[top] duration-300 [html[data-crumbs]_&]:top-[121px] lg:[html[data-crumbs]_&]:top-20 border-b border-plum-100 bg-white/95 backdrop-blur">
       <Container>
         <ul className="flex gap-2 overflow-x-auto py-3 [scrollbar-width:none]">
           {items.map(([id, label]) => (
@@ -336,10 +336,10 @@ export function TourSection({
   return (
     <section id="tour" className="scroll-mt-28 py-16 md:py-20">
       <Container>
-        <div className="relative grid gap-10 overflow-hidden rounded-[3rem] bg-plum-100 p-6 text-ink md:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+        <div className="relative grid gap-10 overflow-hidden rounded-[2.5rem] bg-plum-100 p-3 text-ink sm:rounded-[3rem] sm:p-6 md:p-12 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
           <Star tone="sun" className="animate-float absolute left-8 top-8 w-10" />
           <Leaf className="absolute -bottom-3 left-10 w-20 opacity-40" />
-          <div className="relative pt-10 lg:pt-14">
+          <div className="relative px-3 pt-10 sm:px-0 lg:pt-14">
             <h2 className="text-3xl md:text-4xl">
               <Marked text={heading} word="hello!" />
             </h2>
@@ -366,7 +366,7 @@ export function CtaBand({ heading, text, primary, secondary }: { heading: string
   return (
     <Container className="py-16">
       <div className="relative overflow-hidden rounded-[3rem] bg-sun-100 px-6 py-14 text-center md:px-16">
-        <Sun className="animate-float absolute -right-4 -top-4 w-28" />
+        <Sun className="animate-float absolute -right-6 -top-6 w-20 sm:-right-4 sm:-top-4 sm:w-28" />
         <Heart className="absolute bottom-6 left-6 hidden w-10 md:block" />
         <h2 className="mx-auto max-w-2xl text-3xl md:text-4xl">
           <Marked text={heading} tone="sun" />

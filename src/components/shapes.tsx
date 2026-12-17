@@ -33,7 +33,8 @@ export const toneText: Record<Tone, string> = {
 };
 
 const toneFill: Record<Tone, string> = {
-  leaf: "#acd03b",
+  // Deeper than the brand lime so white text on it stays readable.
+  leaf: "#73a01b",
   sun: "#ed5e26",
   sky: "#2484c5",
   rose: "#c8225c",
@@ -58,7 +59,7 @@ export function Highlight({ children, tone = "sun" }: { children: ReactNode; ton
           <path opacity="0.85" d="M4 20c80-3 160-3 232 0l-4 15c-80 3-150 3-226-1Z" />
         </g>
       </svg>
-      <span className={`relative ${tone === "leaf" ? "text-plum-950" : "!text-white"}`}>{children}</span>
+      <span className="relative !text-white">{children}</span>
     </span>
   );
 }

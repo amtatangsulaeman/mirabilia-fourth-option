@@ -120,17 +120,17 @@ export default function CircleValues() {
         </image>
       </svg>
 
-      <div>
-        <div key={active} className="animate-[value-in_500ms_cubic-bezier(0.22,1,0.36,1)] rounded-[2.5rem] bg-white p-7 md:p-9" aria-live="polite">
-          <div className="flex items-center gap-5">
+      <div className="min-w-0">
+        <div key={active} className="animate-[value-in_500ms_cubic-bezier(0.22,1,0.36,1)] rounded-[2.5rem] bg-white p-6 sm:p-7 md:p-9" aria-live="polite">
+          <div className="flex items-center gap-4 sm:gap-5">
             {/* Animated mascot: pops in when its value is picked, then keeps moving in its own way. */}
-            <span className="block h-36 w-32 shrink-0 animate-[mascot-pop_600ms_cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:animate-none">
+            <span className="block h-28 w-24 shrink-0 sm:h-36 sm:w-32 animate-[mascot-pop_600ms_cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:animate-none">
               <Mascot name={v.mascot} bg={`${v.color}2e`} move={`motion-reduce:animate-none ${MOVES[v.move]}`} title={v.friend} className="h-full w-full" />
             </span>
             {/* The word's first letter is its CIRCLE letter, set large in the value colour. */}
-            <div>
-            <h3 className="text-3xl leading-none md:text-4xl">
-              <span className="text-6xl font-extrabold md:text-7xl" style={{ color: v.color }}>
+            <div className="min-w-0">
+            <h3 className="break-words text-2xl leading-none sm:text-3xl md:text-4xl">
+              <span className="text-5xl font-extrabold sm:text-6xl md:text-7xl" style={{ color: v.color }}>
                 {v.word[0]}
               </span>
               {v.word.slice(1)}
@@ -138,7 +138,7 @@ export default function CircleValues() {
             <p className="mt-2 text-sm font-bold text-plum">Meet {v.friend}</p>
             </div>
           </div>
-          <p className="mt-5 text-lg leading-relaxed text-body">{v.text}</p>
+          <p className="mt-5 text-base leading-relaxed text-body sm:text-lg">{v.text}</p>
         </div>
 
         <ul className="mt-6 grid grid-cols-3 gap-1.5 sm:grid-cols-6">

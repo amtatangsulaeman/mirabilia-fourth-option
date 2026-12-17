@@ -116,26 +116,27 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
     <>
       <CrumbList trail={trail} className="mb-5" />
       <StickyCrumbs>
-        <CrumbList trail={trail} label="Breadcrumb (sticky)" className="[&_ol]:flex-nowrap [&_ol]:overflow-x-auto [&_ol]:whitespace-nowrap [&_ol]:[scrollbar-width:none]" />
+        <CrumbList trail={trail} label="Breadcrumb (sticky)" />
       </StickyCrumbs>
     </>
   );
 }
 
+/** Always one line: earlier crumbs keep their full name, the current page shortens with "…" if space runs out. */
 function CrumbList({ trail, className = "", label = "Breadcrumb" }: { trail: Crumb[]; className?: string; label?: string }) {
   const items: Crumb[] = [["Home", "/"], ...trail];
   return (
     <nav aria-label={label} className={`text-sm ${className}`}>
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <ol className="flex min-w-0 items-center gap-2">
         {items.map(([name, path], i) => (
-          <li key={path + i} className="flex items-center gap-2">
+          <li key={path + i} className={`flex items-center gap-2 ${i < items.length - 1 ? "shrink-0 whitespace-nowrap" : "min-w-0"}`}>
             {i > 0 && <span aria-hidden className="text-plum/50">&gt;</span>}
             {i < items.length - 1 ? (
               <Link href={path} className="font-semibold text-body hover:text-plum">
                 {name}
               </Link>
             ) : (
-              <span aria-current="page" className="font-semibold text-plum">
+              <span aria-current="page" title={name} className="truncate font-semibold text-plum">
                 {name}
               </span>
             )}
@@ -159,7 +160,7 @@ export function PageHero({ title, eyebrow, lead, photo, photo2, crumbs, actions,
           {crumbs && <Breadcrumbs trail={crumbs} />}
           {/* Skip the eyebrow when it only repeats the current breadcrumb. */}
           {eyebrow && eyebrow !== crumbs?.at(-1)?.[0] && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="text-4xl md:text-5xl lg:text-[3.3rem]">{title}</h1>
+          <h1 className="text-[2rem] sm:text-4xl md:text-5xl lg:text-[3.3rem]">{title}</h1>
           {lead && <div className="mt-6 text-lg leading-relaxed">{lead}</div>}
           {actions && <div className={`mt-8 flex flex-wrap items-center gap-3 ${photo ? "" : "justify-center"}`}>{actions}</div>}
         </div>

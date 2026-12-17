@@ -5,7 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 /**
  * Mobile only: once the page breadcrumb has scrolled away, a slim copy slides in
  * under the header whenever the visitor scrolls back up, and hides again on the
- * way down.
+ * way down. While it shows, <html data-crumbs> is set so other sticky bars can step below it.
  */
 export default function StickyCrumbs({ children }: { children: ReactNode }) {
   const [show, setShow] = useState(false);
@@ -21,6 +21,12 @@ export default function StickyCrumbs({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Lets other sticky bars (the centre page's section nav) move down out of the way.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-crumbs", show);
+    return () => document.documentElement.removeAttribute("data-crumbs");
+  }, [show]);
 
   return (
     <div

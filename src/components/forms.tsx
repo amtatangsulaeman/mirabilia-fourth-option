@@ -74,7 +74,7 @@ export function TourForm({ centre }: { centre?: string }) {
       </Thanks>
     );
   return (
-    <form onSubmit={onSubmit} className="rounded-[2.5rem] bg-white p-6 text-body md:p-8">
+    <form onSubmit={onSubmit} className="rounded-[2rem] bg-white p-5 text-body sm:rounded-[2.5rem] sm:p-6 md:p-8">
       <h3 className="text-2xl">Book a tour</h3>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
@@ -132,7 +132,7 @@ export function EnquiryForm({ heading = "Send us an enquiry", button = "Submit e
     );
   const legend = "mb-4 text-lg font-bold text-ink";
   return (
-    <form onSubmit={onSubmit} className="rounded-[2.5rem] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(42,18,51,0.5)] md:p-10">
+    <form onSubmit={onSubmit} className="rounded-[2rem] bg-white p-5 sm:rounded-[2.5rem] sm:p-6 shadow-[0_30px_60px_-40px_rgba(42,18,51,0.5)] md:p-10">
       <h2 className="text-2xl md:text-3xl">
         <Marked text={heading} />
       </h2>
